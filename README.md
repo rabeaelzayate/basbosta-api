@@ -27,4 +27,4 @@ The D1 database is provisioned in the signed-in Cloudflare account. R2 remains u
 - The Firebase project is created, but authorized Firebase users and their UIDs still need to be provisioned. The API stays closed until both UIDs and local records are configured.
 - Remote D1 migrations have not been applied. Wrangler CLI authentication was not completed because its OAuth grant requests billing write permission in addition to D1 and Worker permissions.
 - R2 remains inactive because activation explicitly requires authorization to bill usage above free limits.
-- The private GitHub repository `rabeaelzayate/basbosta-api` has been created. The local GitHub CLI token is invalid, so the code has not been pushed.
+- The private GitHub repository `rabeaelzayate/basbosta-api` contains the current `main` branch. GitHub Actions CI passed after the source push.
