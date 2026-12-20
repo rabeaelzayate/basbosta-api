@@ -25,7 +25,7 @@ if ($rabeaUid -notmatch '^[A-Za-z0-9_-]{8,128}$' -or
 
 function Invoke-Wrangler {
   param([Parameter(ValueFromRemainingArguments = $true)][string[]]$Arguments)
-  & pnpm.cmd exec wrangler @Arguments
+  & node (Join-Path $projectRoot "node_modules/wrangler/bin/wrangler.js") @Arguments
   if ($LASTEXITCODE -ne 0) {
     throw "Wrangler command failed with exit code $LASTEXITCODE."
   }

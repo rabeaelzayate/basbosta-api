@@ -32,7 +32,7 @@ pnpm contract:check
 5. Deploy with `APP_ENV=production` and `MEDIA_ENABLED=false`. R2 is unbound and TURN remains disabled.
 6. Verify the health and API root endpoints, then exercise authenticated flows with the two authorized Firebase accounts.
 
-On Windows, the complete free-only sequence is available through `pnpm deploy:free`. It securely prompts for the Cloudflare token, applies migrations, bootstraps the two profiles, sets UID secrets, and deploys with media disabled. The token is kept only in the PowerShell process environment and removed when the script exits.
+On Windows, run `scripts\deploy-free.cmd` from PowerShell in the project directory. It securely prompts for the Cloudflare token, applies migrations, bootstraps the two profiles, sets UID secrets, and deploys with media disabled. The token is kept only in the PowerShell process environment and removed when the script exits. This command uses the repository's installed Wrangler directly and does not require `pnpm` on PATH.
 
 No production deploy should run automatically in CI. The scoped token must never be committed or pasted into chat.
 

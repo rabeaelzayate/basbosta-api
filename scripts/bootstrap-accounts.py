@@ -1,6 +1,7 @@
 import argparse
 import os
 import re
+import shutil
 import subprocess
 import tempfile
 from pathlib import Path
@@ -53,7 +54,12 @@ def main() -> int:
       is_active = 1, updated_at = strftime('%Y-%m-%dT%H:%M:%fZ','now');
     INSERT OR IGNORE INTO conversations (id) VALUES ('basbosta-private');
     INSERT OR IGNORE INTO conversation_members (conversation_id, user_id)
-    SELECT 'basbosta-private', id FROM users WHERE firebase_uid IN ('{rabea_uid}', '{basbosa_uid}');
+    SELECT 'basbosta-private', users.id FROM users
+    WHERE users.firebase_uid IN ('{rabea_uid}', '{basbosa_uid}')
+      AND NOT EXISTS (
+        SELECT 1 FROM conversation_members
+        WHERE conversation_id = 'basbosta-private' AND user_id = users.id
+      );
     SELECT 'bootstrap' AS operation, COUNT(*) AS authorizedUsers FROM users
       WHERE firebase_uid IN ('{rabea_uid}', '{basbosa_uid}') AND is_active = 1;
     SELECT 'conversation' AS operation, COUNT(*) AS members FROM conversation_members
@@ -64,10 +70,10 @@ def main() -> int:
     ) as file:
         file.write(sql)
         sql_path = Path(file.name)
+    node = shutil.which("node") or "node"
     command = [
-        "pnpm.cmd" if os.name == "nt" else "pnpm",
-        "exec",
-        "wrangler",
+        node,
+        str(ROOT / "node_modules" / "wrangler" / "bin" / "wrangler.js"),
         "d1",
         "execute",
         "basbosta-db",
