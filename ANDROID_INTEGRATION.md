@@ -8,14 +8,14 @@
 4. Send both the current Firebase bearer token and `X-Basbosta-Session` on every protected HTTP request. Refresh the Firebase token through Firebase SDK when needed.
 5. Revoke the session at logout. Use session/device revocation when a device is lost. Remove local secrets after logout.
 
-The two Firebase accounts and local D1 profile rows are configured. Production authentication will remain unavailable until the matching remote D1 rows and Worker UID secrets are set during deployment.
+The two Firebase accounts, remote D1 profiles, and Worker UID secrets are configured. The API base URL is `https://basbosta-api.rabea-alzayate.workers.dev`. Protected routes require both a current Firebase ID token and an app session.
 
 ## Messaging and reconnect
 
 - Generate one UUID `clientId` for each message and retain it through retries. The API treats it as the sender/conversation idempotency key.
 - For first sync request `GET /api/v1/messages?limit=50`, then page backwards with `cursor`. For reconnect, call `GET /api/v1/messages/sync?afterSequence=<last-sequence>&limit=50` and persist the greatest returned sequence.
 - REST and D1 are the durable source. WebSocket events can accelerate UI updates, but always resync after reconnect or gaps.
-- Text-like messages use `body`. Media messages must reference completed attachment IDs. Attachments currently stay disabled because the free-only R2 activation path is unresolved.
+- Text-like messages use `body`. Media messages must reference completed attachment IDs. Attachment storage is disabled because R2 is not enabled under the free-only constraint.
 - Avatar assignment accepts only an owned, completed attachment in the `avatars` category. The avatar upload size limit is 2 MB.
 - Read/delivery updates should use the corresponding message receipt routes. Keep retry handling idempotent.
 

@@ -13,8 +13,8 @@
 
 ## Security work still required
 
-- The two Firebase UIDs and active D1 profiles are not configured, so authenticated API routes are intentionally closed.
-- The five current automated tests are smoke/configuration tests. The migration verifier checks important SQLite constraints, but comprehensive D1 route, concurrency, WebSocket, and adversarial testing remains necessary.
+- Two Firebase UIDs and active D1 profiles are configured in production. A request without a Firebase token is rejected as unauthenticated.
+- The eight current automated tests are smoke/configuration tests. The migration verifier checks important SQLite constraints, but comprehensive D1 route, concurrency, WebSocket, and adversarial testing remains necessary.
 - E2EE is a client responsibility. Key registration and prekey claiming endpoints do not implement a cryptographic protocol or provide a security audit.
 - Call signaling is basic. No TURN service or media relay is configured, and end-to-end call negotiation needs client/backend integration tests.
 - FCM HTTP v1 delivery is implemented with a service-account OAuth flow and generic payloads. It is inactive without the secret key pair, and real-device delivery remains unverified. Outbox rows may remain pending.
@@ -25,4 +25,4 @@
 
 ## Cost and deployment safety
 
-Cloudflare Workers Free, D1, and Firebase Spark are selected. R2 remains disabled through `MEDIA_ENABLED=false`; TURN is off. No payment method or paid subscription was added. Do not enable a product or approve an overage/payment prompt to complete setup. Production deployment requires a scoped credential, verified remote migrations, provisioned two-user records, and a deployment confirmation.
+Cloudflare Workers Free, D1, and Firebase Spark are in use. R2 remains unbound and media is disabled; TURN is off. No paid subscription or payment authorization was added. The Worker is deployed to the account's `workers.dev` subdomain. Keep service activation and overage prompts outside the free-only configuration.

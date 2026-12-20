@@ -22,21 +22,23 @@
 - `pnpm audit --prod` completed successfully with no known production dependency vulnerabilities.
 - `pnpm build` passed as a Wrangler dry run. It lists D1 and Durable Object bindings. R2 is not configured, so media remains disabled.
 
-## External state and blockers
+## External state
 
 - Cloudflare Workers Free and D1 `basbosta-db` exist. D1 ID is `eb63e276-268f-4a29-a704-051a0c2413fb` in `wrangler.jsonc`.
-- Firebase project `basbosta-d08f3` is on Spark, with email/password provider enabled. Two authorized Firebase users are present. Their UIDs and matching profiles are configured locally in ignored `.dev.vars`, and the local D1 bootstrap has two members.
-- Private GitHub repository `rabeaelzayate/basbosta-api` exists. The main branch had successful CI before this local expansion. These new local changes have not yet been pushed.
-- No Worker is deployed and remote migrations are not confirmed. A 90-day token scoped to Workers Scripts Edit, D1 Edit, and Account Settings Read has been created for deployment. The user must enter it locally because credentials should not be sent in chat.
+- Firebase project `basbosta-d08f3` is on Spark, with email/password provider enabled. Two authorized users and matching active D1 profiles are provisioned in the private two-member conversation.
+- Worker `basbosta-api` is deployed at `https://basbosta-api.rabea-alzayate.workers.dev`. `/health` returned `ok`, and `/api/v1` returned the expected Basbosta v1 response.
+- All nine production migrations are applied. Remote D1 verification returned two active users, two private-conversation memberships, and 40 application tables.
+- Private GitHub repository `rabeaelzayate/basbosta-api` is current through commit `0d602b6`. GitHub Actions run #7 completed successfully.
+- The deploy token was scoped to Workers Scripts Edit, D1 Edit, and Account Settings Read for 90 days. Its value is not stored in the repository or documented here.
 - R2 remains inactive. Its activation flow requested permission to charge for usage beyond free allowances. Media endpoints are disabled by default.
 - App notifications are stored in D1. FCM delivery code exists but is inactive without a Firebase service-account credential and has not been verified on Android devices.
 
 ## Remaining work
 
-- Apply migrations remotely, bootstrap the two authorized D1 profiles and private conversation, set the Worker UID secrets, and deploy the Worker with media disabled.
-- Configure a Firebase service-account secret and test delivery on an authorized Android device. Complete client-side E2EE and implement/test complete WebRTC negotiation and call lifecycle.
+- Integrate and exercise the API from the authorized Android clients using Firebase ID tokens and app sessions.
+- Configure Firebase service-account secrets and verify delivery on authorized Android devices. Complete client-side E2EE and WebRTC negotiation and call lifecycle.
 - Expand tests beyond the eight current route/configuration/FCM mock tests, especially database-backed endpoint and WebSocket integration coverage.
 - Implement privacy exports and a shared-account deletion policy before exposing account deletion.
-- Push the latest local changes and verify the resulting GitHub Actions run.
+- Implement privacy exports and a shared-account deletion policy before exposing account deletion.
 
-No paid subscription, overage authorization, or production deployment has been enabled.
+No paid subscription, overage authorization, or R2 storage has been enabled.

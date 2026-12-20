@@ -15,7 +15,7 @@ Private backend for two authorized users, built on Cloudflare Workers, Hono, D1,
 
 ## Important limits
 
-Two Firebase accounts are configured in the Firebase project, and their UIDs are stored in ignored local `.dev.vars`. The local D1 database has matching profiles and a private two-member conversation. Production D1 migration status and profiles still need to be applied and verified. No Worker has been deployed. R2 is not bound to the Worker, and attachment storage routes return a disabled response. This keeps deployment independent of a product that could request over-free billing authorization. TURN is disabled. Cloudflare's public STUN service is used for ICE configuration, while actual call signaling remains a basic signaling channel.
+The Worker is deployed at [`https://basbosta-api.rabea-alzayate.workers.dev`](https://basbosta-api.rabea-alzayate.workers.dev). All nine migrations have been applied to production D1, and the two authorized Firebase accounts are provisioned in the private conversation. The `/health` and `/api/v1` endpoints have been verified. R2 is not bound to the Worker, and attachment storage routes return a disabled response. TURN is disabled. Cloudflare's public STUN service is used for ICE configuration, while actual call signaling remains a basic signaling channel.
 
 Notifications are stored in the app inbox and outbox. FCM HTTP v1 delivery is implemented but inactive until service-account secrets are configured, and has not been verified on real Android devices. E2EE public-key/prekey exchange is supported, while clients must implement and audit the cryptographic protocol. The in-memory request limiter is best-effort per Worker isolate. The usage endpoint reports application estimates, not authoritative provider billing data.
 
@@ -27,8 +27,8 @@ Notifications are stored in the app inbox and outbox. FCM HTTP v1 delivery is im
 4. Run `pnpm dev` for the Worker locally. Wrangler's local database can be initialized with `pnpm exec wrangler d1 migrations apply basbosta-db --local` when its log directory is writable.
 5. Run `pnpm lint`, `pnpm typecheck`, `pnpm test`, and `pnpm build`.
 
-## Account bootstrap required before use
+## Account bootstrap
 
-Provision exactly two Firebase email/password accounts, record their Firebase UIDs, set `AUTHORIZED_RABEA_UID` and `AUTHORIZED_BASBOSA_UID`, then run `python scripts/bootstrap-accounts.py` for local D1 or `python scripts/bootstrap-accounts.py --remote` after applying production migrations. Never send passwords through chat or commit them. Production deployment uses a scoped Cloudflare token for Workers and D1, applies remote migrations, configures the UID secrets, and leaves R2 and TURN disabled. No billing permission or payment authorization is needed.
+Production is already provisioned. For a fresh environment, provision exactly two Firebase email/password accounts, record their Firebase UIDs, set `AUTHORIZED_RABEA_UID` and `AUTHORIZED_BASBOSA_UID`, then run `python scripts/bootstrap-accounts.py` for local D1 or `python scripts/bootstrap-accounts.py --remote` after applying production migrations. Never send passwords through chat or commit them. The free-only deployment script applies migrations, configures UID secrets, and leaves R2 and TURN disabled. No billing permission or payment authorization is needed.
 
 See [API reference](API_REFERENCE.md), the generated [OpenAPI 3.1 specification](openapi.json), [Postman collection](postman/Basbosta.postman_collection.json), [Android integration](ANDROID_INTEGRATION.md), [architecture](ARCHITECTURE.md), [database ERD](DATABASE_ERD.md), [security](SECURITY.md), [deployment](DEPLOYMENT.md), and [project progress](PROJECT_PROGRESS.md).

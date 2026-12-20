@@ -4,9 +4,10 @@
 
 - Workers Free is active, and D1 `basbosta-db` is provisioned.
 - Firebase project `basbosta-d08f3` is on Spark.
-- No Worker is deployed. The current local changes have not yet been pushed.
+- Worker `basbosta-api` is deployed at `https://basbosta-api.rabea-alzayate.workers.dev`.
 - R2 remains inactive and media is disabled. Do not authorize over-free billing.
-- Two Firebase users exist. Their UIDs and matching local D1 profiles are configured in ignored `.dev.vars`. Production D1 bootstrap is not yet complete.
+- Two Firebase users and their active D1 profiles are provisioned in the private conversation. All nine production migrations are applied.
+- `/health` and `/api/v1` were checked after deployment and returned the expected responses.
 
 ## Local verification
 
@@ -25,12 +26,9 @@ pnpm contract:check
 
 ## Safe production checklist
 
-1. Use the Cloudflare token scoped to Workers Scripts Edit, D1 Edit, and Account Settings Read. It expires after 90 days.
-2. Apply all nine migrations to remote D1 and verify the schema.
-3. Run `python scripts/bootstrap-accounts.py --remote` to create the two active profiles, private conversation, and memberships.
-4. Set `AUTHORIZED_RABEA_UID` and `AUTHORIZED_BASBOSA_UID` as Worker secrets from the ignored local `.dev.vars` values.
-5. Deploy with `APP_ENV=production` and `MEDIA_ENABLED=false`. R2 is unbound and TURN remains disabled.
-6. Verify the health and API root endpoints, then exercise authenticated flows with the two authorized Firebase accounts.
+1. For future deployments, use a Cloudflare token scoped to Workers Scripts Edit, D1 Edit, and Account Settings Read.
+2. Run the free-only deployment script. It applies outstanding migrations, bootstraps the two active profiles and private conversation, sets UID secrets, then deploys with `APP_ENV=production` and `MEDIA_ENABLED=false`.
+3. Verify `/health` and `/api/v1`, then exercise authenticated flows with the two authorized Firebase accounts.
 
 On Windows, run `scripts\deploy-free.cmd` from PowerShell in the project directory. It securely prompts for the Cloudflare token, applies migrations, bootstraps the two profiles, sets UID secrets, and deploys with media disabled. The token is kept only in the PowerShell process environment and removed when the script exits. This command uses the repository's installed Wrangler directly and does not require `pnpm` on PATH.
 
