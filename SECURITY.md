@@ -17,7 +17,8 @@
 - The five current automated tests are smoke/configuration tests. The migration verifier checks important SQLite constraints, but comprehensive D1 route, concurrency, WebSocket, and adversarial testing remains necessary.
 - E2EE is a client responsibility. Key registration and prekey claiming endpoints do not implement a cryptographic protocol or provide a security audit.
 - Call signaling is basic. No TURN service or media relay is configured, and end-to-end call negotiation needs client/backend integration tests.
-- FCM delivery has not been implemented. Outbox rows may remain pending.
+- FCM HTTP v1 delivery is implemented with a service-account OAuth flow and generic payloads. It is inactive without the secret key pair, and real-device delivery remains unverified. Outbox rows may remain pending.
+- Production dependency audit completed against npm with no known vulnerabilities at the time of the check. CI now repeats the audit.
 - The 120-request-per-minute limiter uses isolate memory and is not a distributed abuse control. Use a suitable platform control before public deployment.
 - CORS currently allows no browser origins. Native Android clients are not subject to browser CORS, but a web client needs an explicit origin policy.
 - Provider quotas and application quotas do not establish a guaranteed bill cap. R2 activation was left incomplete because the account flow requested authorization to charge over-free usage.

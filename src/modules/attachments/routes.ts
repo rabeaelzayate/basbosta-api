@@ -419,14 +419,18 @@ function uploadLimit(
   category: (typeof categories)[number],
 ): { maxBytes: number } {
   const maximum =
-    category.endsWith("images") ||
-    category === "avatars" ||
-    category === "stickers"
-      ? env.MAX_IMAGE_BYTES
-      : category.endsWith("videos")
-        ? env.MAX_VIDEO_BYTES
-        : category.endsWith("audio")
-          ? env.MAX_AUDIO_BYTES
-          : env.MAX_DOCUMENT_BYTES;
-  return { maxBytes: Number(maximum ?? 20_000_000) };
+    category === "avatars"
+      ? env.MAX_AVATAR_BYTES
+      : category.endsWith("images") || category === "stickers"
+        ? env.MAX_IMAGE_BYTES
+        : category.endsWith("videos")
+          ? env.MAX_VIDEO_BYTES
+          : category.endsWith("audio")
+            ? env.MAX_AUDIO_BYTES
+            : env.MAX_DOCUMENT_BYTES;
+  return {
+    maxBytes: Number(
+      maximum ?? (category === "avatars" ? 2_000_000 : 20_000_000),
+    ),
+  };
 }

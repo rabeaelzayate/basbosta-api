@@ -17,6 +17,8 @@ pnpm lint
 pnpm typecheck
 pnpm test
 pnpm build
+pnpm audit --prod
+pnpm contract:check
 ```
 
 `pnpm build` is a Wrangler dry-run build. It does not deploy. Local Wrangler D1 commands require writable Wrangler log/config paths.
@@ -32,3 +34,14 @@ pnpm build
 7. Verify CI, run an integration/security review, and receive explicit confirmation immediately before deploying.
 
 No production deploy should run automatically in CI.
+
+## Firebase push secret setup
+
+When the service account is available, configure the email and private key as Worker secrets. Do not put them in `wrangler.jsonc`, commit them, or paste them into chat.
+
+```powershell
+pnpm exec wrangler secret put FIREBASE_CLIENT_EMAIL
+pnpm exec wrangler secret put FIREBASE_PRIVATE_KEY
+```
+
+The Firebase service account needs the Firebase Cloud Messaging API permission for the project. The scheduled job sends generic titles/bodies and string IDs only. Delivery remains unverified until a real authorized Android device receives a test notification.

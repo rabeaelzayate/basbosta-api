@@ -1,0 +1,3175 @@
+{
+  "info": {
+    "name": "Basbosta API",
+    "description": "Generated route inventory. Add request fields from API_REFERENCE.md before invoking a write operation.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://basbosta-api.YOUR_SUBDOMAIN.workers.dev"
+    },
+    {
+      "key": "firebaseIdToken",
+      "value": ""
+    },
+    {
+      "key": "sessionToken",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "DELETE /api/v1/attachments/{id}",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/attachments/{id}"
+        },
+        "description": "attachments route. Provide the body required by API_REFERENCE.md when this operation accepts JSON."
+      }
+    },
+    {
+      "name": "DELETE /api/v1/auth/devices/{id}",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/auth/devices/{id}"
+        },
+        "description": "authentication route. Provide the body required by API_REFERENCE.md when this operation accepts JSON."
+      }
+    },
+    {
+      "name": "DELETE /api/v1/auth/sessions/{id}",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/auth/sessions/{id}"
+        },
+        "description": "authentication route. Provide the body required by API_REFERENCE.md when this operation accepts JSON."
+      }
+    },
+    {
+      "name": "DELETE /api/v1/calendar/events/{id}",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/calendar/events/{id}"
+        },
+        "description": "calendar route. Provide the body required by API_REFERENCE.md when this operation accepts JSON."
+      }
+    },
+    {
+      "name": "DELETE /api/v1/dreams/{id}",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/dreams/{id}"
+        },
+        "description": "dreams route. Provide the body required by API_REFERENCE.md when this operation accepts JSON."
+      }
+    },
+    {
+      "name": "DELETE /api/v1/encryption/devices/{id}",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/encryption/devices/{id}"
+        },
+        "description": "encryption route. Provide the body required by API_REFERENCE.md when this operation accepts JSON."
+      }
+    },
+    {
+      "name": "DELETE /api/v1/love-notes/{id}",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/love-notes/{id}"
+        },
+        "description": "love-notes route. Provide the body required by API_REFERENCE.md when this operation accepts JSON."
+      }
+    },
+    {
+      "name": "DELETE /api/v1/memories/albums/{id}",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/memories/albums/{id}"
+        },
+        "description": "memories route. Provide the body required by API_REFERENCE.md when this operation accepts JSON."
+      }
+    },
+    {
+      "name": "DELETE /api/v1/memories/{id}",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/memories/{id}"
+        },
+        "description": "memories route. Provide the body required by API_REFERENCE.md when this operation accepts JSON."
+      }
+    },
+    {
+      "name": "DELETE /api/v1/memories/{id}/favorite",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/memories/{id}/favorite"
+        },
+        "description": "memories route. Provide the body required by API_REFERENCE.md when this operation accepts JSON."
+      }
+    },
+    {
+      "name": "DELETE /api/v1/messages/{id}",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/messages/{id}"
+        },
+        "description": "messages route. Provide the body required by API_REFERENCE.md when this operation accepts JSON."
+      }
+    },
+    {
+      "name": "DELETE /api/v1/messages/{id}/pin",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/messages/{id}/pin"
+        },
+        "description": "messages route. Provide the body required by API_REFERENCE.md when this operation accepts JSON."
+      }
+    },
+    {
+      "name": "DELETE /api/v1/messages/{id}/reactions",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/messages/{id}/reactions"
+        },
+        "description": "messages route. Provide the body required by API_REFERENCE.md when this operation accepts JSON."
+      }
+    },
+    {
+      "name": "DELETE /api/v1/profile/avatar",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/profile/avatar"
+        },
+        "description": "users route. Provide the body required by API_REFERENCE.md when this operation accepts JSON."
+      }
+    },
+    {
+      "name": "DELETE /api/v1/relationship/milestones/{id}",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/relationship/milestones/{id}"
+        },
+        "description": "relationship route. Provide the body required by API_REFERENCE.md when this operation accepts JSON."
+      }
+    },
+    {
+      "name": "DELETE /api/v1/scheduled-messages/{id}",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/scheduled-messages/{id}"
+        },
+        "description": "scheduled-messages route. Provide the body required by API_REFERENCE.md when this operation accepts JSON."
+      }
+    },
+    {
+      "name": "GET /api/v1",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1"
+        },
+        "description": "API root route. Provide the body required by API_REFERENCE.md when this operation accepts JSON."
+      }
+    },
+    {
+      "name": "GET /api/v1/attachments/usage",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/attachments/usage"
+        },
+        "description": "attachments route. Provide the body required by API_REFERENCE.md when this operation accepts JSON."
+      }
+    },
+    {
+      "name": "GET /api/v1/attachments/{id}/download",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/attachments/{id}/download"
+        },
+        "description": "attachments route. Provide the body required by API_REFERENCE.md when this operation accepts JSON."
+      }
+    },
+    {
+      "name": "GET /api/v1/auth/devices",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/auth/devices"
+        },
+        "description": "authentication route. Provide the body required by API_REFERENCE.md when this operation accepts JSON."
+      }
+    },
+    {
+      "name": "GET /api/v1/auth/me",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/auth/me"
+        },
+        "description": "authentication route. Provide the body required by API_REFERENCE.md when this operation accepts JSON."
+      }
+    },
+    {
+      "name": "GET /api/v1/auth/sessions",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/auth/sessions"
+        },
+        "description": "authentication route. Provide the body required by API_REFERENCE.md when this operation accepts JSON."
+      }
+    },
+    {
+      "name": "GET /api/v1/calendar/events",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/calendar/events"
+        },
+        "description": "calendar route. Provide the body required by API_REFERENCE.md when this operation accepts JSON."
+      }
+    },
+    {
+      "name": "GET /api/v1/calendar/events/{id}",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/calendar/events/{id}"
+        },
+        "description": "calendar route. Provide the body required by API_REFERENCE.md when this operation accepts JSON."
+      }
+    },
+    {
+      "name": "GET /api/v1/calendar/upcoming",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/calendar/upcoming"
+        },
+        "description": "calendar route. Provide the body required by API_REFERENCE.md when this operation accepts JSON."
+      }
+    },
+    {
+      "name": "GET /api/v1/calls",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/calls"
+        },
+        "description": "calls route. Provide the body required by API_REFERENCE.md when this operation accepts JSON."
+      }
+    },
+    {
+      "name": "GET /api/v1/calls/ice-config",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/calls/ice-config"
+        },
+        "description": "calls route. Provide the body required by API_REFERENCE.md when this operation accepts JSON."
+      }
+    },
+    {
+      "name": "GET /api/v1/calls/{id}",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/calls/{id}"
+        },
+        "description": "calls route. Provide the body required by API_REFERENCE.md when this operation accepts JSON."
+      }
+    },
+    {
+      "name": "GET /api/v1/conversation",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/conversation"
+        },
+        "description": "conversations route. Provide the body required by API_REFERENCE.md when this operation accepts JSON."
+      }
+    },
+    {
+      "name": "GET /api/v1/conversation/statistics",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/conversation/statistics"
+        },
+        "description": "conversations route. Provide the body required by API_REFERENCE.md when this operation accepts JSON."
+      }
+    },
+    {
+      "name": "GET /api/v1/dreams",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/dreams"
+        },
+        "description": "dreams route. Provide the body required by API_REFERENCE.md when this operation accepts JSON."
+      }
+    },
+    {
+      "name": "GET /api/v1/dreams/statistics",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/dreams/statistics"
+        },
+        "description": "dreams route. Provide the body required by API_REFERENCE.md when this operation accepts JSON."
+      }
+    },
+    {
+      "name": "GET /api/v1/dreams/{id}",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/dreams/{id}"
+        },
+        "description": "dreams route. Provide the body required by API_REFERENCE.md when this operation accepts JSON."
+      }
+    },
+    {
+      "name": "GET /api/v1/encryption/devices",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/encryption/devices"
+        },
+        "description": "encryption route. Provide the body required by API_REFERENCE.md when this operation accepts JSON."
+      }
+    },
+    {
+      "name": "GET /api/v1/encryption/keys/{userId}",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/encryption/keys/{userId}"
+        },
+        "description": "encryption route. Provide the body required by API_REFERENCE.md when this operation accepts JSON."
+      }
+    },
+    {
+      "name": "GET /api/v1/love-notes",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/love-notes"
+        },
+        "description": "love-notes route. Provide the body required by API_REFERENCE.md when this operation accepts JSON."
+      }
+    },
+    {
+      "name": "GET /api/v1/love-notes/{id}",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/love-notes/{id}"
+        },
+        "description": "love-notes route. Provide the body required by API_REFERENCE.md when this operation accepts JSON."
+      }
+    },
+    {
+      "name": "GET /api/v1/memories",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/memories"
+        },
+        "description": "memories route. Provide the body required by API_REFERENCE.md when this operation accepts JSON."
+      }
+    },
+    {
+      "name": "GET /api/v1/memories/albums",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/memories/albums"
+        },
+        "description": "memories route. Provide the body required by API_REFERENCE.md when this operation accepts JSON."
+      }
+    },
+    {
+      "name": "GET /api/v1/memories/albums/{id}",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/memories/albums/{id}"
+        },
+        "description": "memories route. Provide the body required by API_REFERENCE.md when this operation accepts JSON."
+      }
+    },
+    {
+      "name": "GET /api/v1/memories/timeline",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/memories/timeline"
+        },
+        "description": "memories route. Provide the body required by API_REFERENCE.md when this operation accepts JSON."
+      }
+    },
+    {
+      "name": "GET /api/v1/memories/{id}",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/memories/{id}"
+        },
+        "description": "memories route. Provide the body required by API_REFERENCE.md when this operation accepts JSON."
+      }
+    },
+    {
+      "name": "GET /api/v1/messages",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/messages"
+        },
+        "description": "messages route. Provide the body required by API_REFERENCE.md when this operation accepts JSON."
+      }
+    },
+    {
+      "name": "GET /api/v1/messages/pinned",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/messages/pinned"
+        },
+        "description": "messages route. Provide the body required by API_REFERENCE.md when this operation accepts JSON."
+      }
+    },
+    {
+      "name": "GET /api/v1/messages/sync",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/messages/sync"
+        },
+        "description": "messages route. Provide the body required by API_REFERENCE.md when this operation accepts JSON."
+      }
+    },
+    {
+      "name": "GET /api/v1/messages/unread-count",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/messages/unread-count"
+        },
+        "description": "messages route. Provide the body required by API_REFERENCE.md when this operation accepts JSON."
+      }
+    },
+    {
+      "name": "GET /api/v1/messages/{id}",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/messages/{id}"
+        },
+        "description": "messages route. Provide the body required by API_REFERENCE.md when this operation accepts JSON."
+      }
+    },
+    {
+      "name": "GET /api/v1/notifications",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/notifications"
+        },
+        "description": "notifications route. Provide the body required by API_REFERENCE.md when this operation accepts JSON."
+      }
+    },
+    {
+      "name": "GET /api/v1/partner/profile",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/partner/profile"
+        },
+        "description": "users route. Provide the body required by API_REFERENCE.md when this operation accepts JSON."
+      }
+    },
+    {
+      "name": "GET /api/v1/profile",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/profile"
+        },
+        "description": "users route. Provide the body required by API_REFERENCE.md when this operation accepts JSON."
+      }
+    },
+    {
+      "name": "GET /api/v1/realtime",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/realtime"
+        },
+        "description": "realtime route. Provide the body required by API_REFERENCE.md when this operation accepts JSON."
+      }
+    },
+    {
+      "name": "GET /api/v1/relationship",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/relationship"
+        },
+        "description": "relationship route. Provide the body required by API_REFERENCE.md when this operation accepts JSON."
+      }
+    },
+    {
+      "name": "GET /api/v1/relationship/countdowns",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/relationship/countdowns"
+        },
+        "description": "relationship route. Provide the body required by API_REFERENCE.md when this operation accepts JSON."
+      }
+    },
+    {
+      "name": "GET /api/v1/relationship/milestones",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/relationship/milestones"
+        },
+        "description": "relationship route. Provide the body required by API_REFERENCE.md when this operation accepts JSON."
+      }
+    },
+    {
+      "name": "GET /api/v1/relationship/statistics",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/relationship/statistics"
+        },
+        "description": "relationship route. Provide the body required by API_REFERENCE.md when this operation accepts JSON."
+      }
+    },
+    {
+      "name": "GET /api/v1/scheduled-messages",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/scheduled-messages"
+        },
+        "description": "scheduled-messages route. Provide the body required by API_REFERENCE.md when this operation accepts JSON."
+      }
+    },
+    {
+      "name": "GET /api/v1/settings",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/settings"
+        },
+        "description": "users route. Provide the body required by API_REFERENCE.md when this operation accepts JSON."
+      }
+    },
+    {
+      "name": "GET /api/v1/usage",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/usage"
+        },
+        "description": "usage route. Provide the body required by API_REFERENCE.md when this operation accepts JSON."
+      }
+    },
+    {
+      "name": "GET /api/v1/usage/limits",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/usage/limits"
+        },
+        "description": "usage route. Provide the body required by API_REFERENCE.md when this operation accepts JSON."
+      }
+    },
+    {
+      "name": "GET /api/v1/usage/notifications",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/usage/notifications"
+        },
+        "description": "usage route. Provide the body required by API_REFERENCE.md when this operation accepts JSON."
+      }
+    },
+    {
+      "name": "GET /api/v1/usage/requests",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/usage/requests"
+        },
+        "description": "usage route. Provide the body required by API_REFERENCE.md when this operation accepts JSON."
+      }
+    },
+    {
+      "name": "GET /api/v1/usage/storage",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/usage/storage"
+        },
+        "description": "usage route. Provide the body required by API_REFERENCE.md when this operation accepts JSON."
+      }
+    },
+    {
+      "name": "GET /health",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/health"
+        },
+        "description": "Health route. Provide the body required by API_REFERENCE.md when this operation accepts JSON."
+      }
+    },
+    {
+      "name": "GET /ready",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/ready"
+        },
+        "description": "Readiness route. Provide the body required by API_REFERENCE.md when this operation accepts JSON."
+      }
+    },
+    {
+      "name": "PATCH /api/v1/calendar/events/{id}",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/calendar/events/{id}"
+        },
+        "description": "calendar route. Provide the body required by API_REFERENCE.md when this operation accepts JSON.",
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "PATCH /api/v1/conversation/settings",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/conversation/settings"
+        },
+        "description": "conversations route. Provide the body required by API_REFERENCE.md when this operation accepts JSON.",
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "PATCH /api/v1/dreams/{id}",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/dreams/{id}"
+        },
+        "description": "dreams route. Provide the body required by API_REFERENCE.md when this operation accepts JSON.",
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "PATCH /api/v1/memories/albums/{id}",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/memories/albums/{id}"
+        },
+        "description": "memories route. Provide the body required by API_REFERENCE.md when this operation accepts JSON.",
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "PATCH /api/v1/memories/{id}",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/memories/{id}"
+        },
+        "description": "memories route. Provide the body required by API_REFERENCE.md when this operation accepts JSON.",
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "PATCH /api/v1/messages/{id}",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/messages/{id}"
+        },
+        "description": "messages route. Provide the body required by API_REFERENCE.md when this operation accepts JSON.",
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "PATCH /api/v1/notifications/{id}/read",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/notifications/{id}/read"
+        },
+        "description": "notifications route. Provide the body required by API_REFERENCE.md when this operation accepts JSON.",
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "PATCH /api/v1/profile",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/profile"
+        },
+        "description": "users route. Provide the body required by API_REFERENCE.md when this operation accepts JSON.",
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "PATCH /api/v1/relationship",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/relationship"
+        },
+        "description": "relationship route. Provide the body required by API_REFERENCE.md when this operation accepts JSON.",
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "PATCH /api/v1/relationship/milestones/{id}",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/relationship/milestones/{id}"
+        },
+        "description": "relationship route. Provide the body required by API_REFERENCE.md when this operation accepts JSON.",
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "PATCH /api/v1/scheduled-messages/{id}",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/scheduled-messages/{id}"
+        },
+        "description": "scheduled-messages route. Provide the body required by API_REFERENCE.md when this operation accepts JSON.",
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "PATCH /api/v1/settings",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/settings"
+        },
+        "description": "users route. Provide the body required by API_REFERENCE.md when this operation accepts JSON.",
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "POST /api/v1/attachments/initiate",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/attachments/initiate"
+        },
+        "description": "attachments route. Provide the body required by API_REFERENCE.md when this operation accepts JSON.",
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "POST /api/v1/attachments/{id}/complete",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/attachments/{id}/complete"
+        },
+        "description": "attachments route. Provide the body required by API_REFERENCE.md when this operation accepts JSON.",
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "POST /api/v1/attachments/{id}/upload",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/attachments/{id}/upload"
+        },
+        "description": "attachments route. Provide the body required by API_REFERENCE.md when this operation accepts JSON.",
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "POST /api/v1/auth/logout",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/auth/logout"
+        },
+        "description": "authentication route. Provide the body required by API_REFERENCE.md when this operation accepts JSON.",
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "POST /api/v1/auth/logout-all",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/auth/logout-all"
+        },
+        "description": "authentication route. Provide the body required by API_REFERENCE.md when this operation accepts JSON.",
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "POST /api/v1/auth/session",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/auth/session"
+        },
+        "description": "authentication route. Provide the body required by API_REFERENCE.md when this operation accepts JSON.",
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "POST /api/v1/calendar/events",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/calendar/events"
+        },
+        "description": "calendar route. Provide the body required by API_REFERENCE.md when this operation accepts JSON.",
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "POST /api/v1/calls",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/calls"
+        },
+        "description": "calls route. Provide the body required by API_REFERENCE.md when this operation accepts JSON.",
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "POST /api/v1/calls/{id}/accept",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/calls/{id}/accept"
+        },
+        "description": "calls route. Provide the body required by API_REFERENCE.md when this operation accepts JSON.",
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "POST /api/v1/calls/{id}/cancel",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/calls/{id}/cancel"
+        },
+        "description": "calls route. Provide the body required by API_REFERENCE.md when this operation accepts JSON.",
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "POST /api/v1/calls/{id}/connected",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/calls/{id}/connected"
+        },
+        "description": "calls route. Provide the body required by API_REFERENCE.md when this operation accepts JSON.",
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "POST /api/v1/calls/{id}/end",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/calls/{id}/end"
+        },
+        "description": "calls route. Provide the body required by API_REFERENCE.md when this operation accepts JSON.",
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "POST /api/v1/calls/{id}/reject",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/calls/{id}/reject"
+        },
+        "description": "calls route. Provide the body required by API_REFERENCE.md when this operation accepts JSON.",
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "POST /api/v1/dreams",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/dreams"
+        },
+        "description": "dreams route. Provide the body required by API_REFERENCE.md when this operation accepts JSON.",
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "POST /api/v1/dreams/{id}/complete",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/dreams/{id}/complete"
+        },
+        "description": "dreams route. Provide the body required by API_REFERENCE.md when this operation accepts JSON.",
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "POST /api/v1/encryption/devices",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/encryption/devices"
+        },
+        "description": "encryption route. Provide the body required by API_REFERENCE.md when this operation accepts JSON.",
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "POST /api/v1/encryption/prekeys",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/encryption/prekeys"
+        },
+        "description": "encryption route. Provide the body required by API_REFERENCE.md when this operation accepts JSON.",
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "POST /api/v1/love-notes",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/love-notes"
+        },
+        "description": "love-notes route. Provide the body required by API_REFERENCE.md when this operation accepts JSON.",
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "POST /api/v1/love-notes/{id}/favorite",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/love-notes/{id}/favorite"
+        },
+        "description": "love-notes route. Provide the body required by API_REFERENCE.md when this operation accepts JSON.",
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "POST /api/v1/love-notes/{id}/reaction",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/love-notes/{id}/reaction"
+        },
+        "description": "love-notes route. Provide the body required by API_REFERENCE.md when this operation accepts JSON.",
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "POST /api/v1/memories",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/memories"
+        },
+        "description": "memories route. Provide the body required by API_REFERENCE.md when this operation accepts JSON.",
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "POST /api/v1/memories/albums",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/memories/albums"
+        },
+        "description": "memories route. Provide the body required by API_REFERENCE.md when this operation accepts JSON.",
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "POST /api/v1/memories/{id}/favorite",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/memories/{id}/favorite"
+        },
+        "description": "memories route. Provide the body required by API_REFERENCE.md when this operation accepts JSON.",
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "POST /api/v1/memories/{id}/reactions",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/memories/{id}/reactions"
+        },
+        "description": "memories route. Provide the body required by API_REFERENCE.md when this operation accepts JSON.",
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "POST /api/v1/messages",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/messages"
+        },
+        "description": "messages route. Provide the body required by API_REFERENCE.md when this operation accepts JSON.",
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "POST /api/v1/messages/read-all",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/messages/read-all"
+        },
+        "description": "messages route. Provide the body required by API_REFERENCE.md when this operation accepts JSON.",
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "POST /api/v1/messages/{id}/delete-for-me",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/messages/{id}/delete-for-me"
+        },
+        "description": "messages route. Provide the body required by API_REFERENCE.md when this operation accepts JSON.",
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "POST /api/v1/messages/{id}/delivered",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/messages/{id}/delivered"
+        },
+        "description": "messages route. Provide the body required by API_REFERENCE.md when this operation accepts JSON.",
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "POST /api/v1/messages/{id}/pin",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/messages/{id}/pin"
+        },
+        "description": "messages route. Provide the body required by API_REFERENCE.md when this operation accepts JSON.",
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "POST /api/v1/messages/{id}/reactions",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/messages/{id}/reactions"
+        },
+        "description": "messages route. Provide the body required by API_REFERENCE.md when this operation accepts JSON.",
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "POST /api/v1/messages/{id}/read",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/messages/{id}/read"
+        },
+        "description": "messages route. Provide the body required by API_REFERENCE.md when this operation accepts JSON.",
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "POST /api/v1/messages/{id}/reply",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/messages/{id}/reply"
+        },
+        "description": "messages route. Provide the body required by API_REFERENCE.md when this operation accepts JSON.",
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "POST /api/v1/notifications/read-all",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/notifications/read-all"
+        },
+        "description": "notifications route. Provide the body required by API_REFERENCE.md when this operation accepts JSON.",
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "POST /api/v1/profile/avatar",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/profile/avatar"
+        },
+        "description": "users route. Provide the body required by API_REFERENCE.md when this operation accepts JSON.",
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "POST /api/v1/realtime/ticket",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/realtime/ticket"
+        },
+        "description": "realtime route. Provide the body required by API_REFERENCE.md when this operation accepts JSON.",
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "POST /api/v1/relationship/milestones",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/relationship/milestones"
+        },
+        "description": "relationship route. Provide the body required by API_REFERENCE.md when this operation accepts JSON.",
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "POST /api/v1/scheduled-messages",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{firebaseIdToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Basbosta-Session",
+            "value": "{{sessionToken}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/scheduled-messages"
+        },
+        "description": "scheduled-messages route. Provide the body required by API_REFERENCE.md when this operation accepts JSON.",
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

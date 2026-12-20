@@ -25,8 +25,10 @@ jobs:
         with:
           python-version: "3.13"
       - run: pnpm install --frozen-lockfile
+      - run: pnpm audit --prod
       - run: pnpm lint
       - run: pnpm typecheck
       - run: pnpm test
       - run: python scripts/verify-migrations.py
+      - run: pnpm contract:check
       - run: pnpm build

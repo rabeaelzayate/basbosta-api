@@ -174,6 +174,64 @@ userRoutes.patch("/profile", async (c) => {
   });
 });
 
+userRoutes.post("/profile/avatar", async (c) => {
+  const parsed = z
+    .object({ attachmentId: z.string().uuid() })
+    .strict()
+    .safeParse(await c.req.json().catch(() => null));
+  if (!parsed.success)
+    return c.json(
+      {
+        success: false,
+        code: "VALIDATION_ERROR",
+        message: "Avatar attachment is invalid",
+        errors: parsed.error.flatten(),
+      },
+      400,
+    );
+  const result = await c.env.DB.prepare(
+    `UPDATE users SET avatar_attachment_id = ?, updated_at = strftime('%Y-%m-%dT%H:%M:%fZ','now')
+     WHERE firebase_uid = ? AND is_active = 1 AND EXISTS (
+       SELECT 1 FROM attachments WHERE id = ? AND owner_id = users.id
+         AND category = 'avatars' AND status = 'complete'
+     )`,
+  )
+    .bind(parsed.data.attachmentId, c.get("uid"), parsed.data.attachmentId)
+    .run();
+  if (result.meta.changes !== 1)
+    return c.json(
+      {
+        success: false,
+        code: "AVATAR_ATTACHMENT_UNAVAILABLE",
+        message: "A completed avatar upload owned by this account is required",
+      },
+      404,
+    );
+  return c.json({
+    success: true,
+    data: { avatarAttachmentId: parsed.data.attachmentId },
+  });
+});
+
+userRoutes.delete("/profile/avatar", async (c) => {
+  const result = await c.env.DB.prepare(
+    `UPDATE users SET avatar_attachment_id = NULL, updated_at = strftime('%Y-%m-%dT%H:%M:%fZ','now')
+     WHERE firebase_uid = ? AND is_active = 1`,
+  )
+    .bind(c.get("uid"))
+    .run();
+  if (result.meta.changes !== 1)
+    return c.json(
+      {
+        success: false,
+        code: "ACCOUNT_UNAVAILABLE",
+        message: "Application account is unavailable",
+      },
+      403,
+    );
+  return c.json({ success: true, data: { avatarRemoved: true } });
+});
+
 userRoutes.get("/settings", async (c) => {
   const user = await c.env.DB.prepare(
     `SELECT user_settings.notification_preferences AS notificationPreferences,

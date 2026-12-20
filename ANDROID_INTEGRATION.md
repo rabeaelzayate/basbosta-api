@@ -16,6 +16,7 @@ The backend currently has no provisioned allowlist UIDs or D1 account rows. Auth
 - For first sync request `GET /api/v1/messages?limit=50`, then page backwards with `cursor`. For reconnect, call `GET /api/v1/messages/sync?afterSequence=<last-sequence>&limit=50` and persist the greatest returned sequence.
 - REST and D1 are the durable source. WebSocket events can accelerate UI updates, but always resync after reconnect or gaps.
 - Text-like messages use `body`. Media messages must reference completed attachment IDs. Attachments currently stay disabled because the free-only R2 activation path is unresolved.
+- Avatar assignment accepts only an owned, completed attachment in the `avatars` category. The avatar upload size limit is 2 MB.
 - Read/delivery updates should use the corresponding message receipt routes. Keep retry handling idempotent.
 
 ## Realtime and calls
@@ -28,7 +29,7 @@ The API can store encrypted payloads and register identity keys, signed prekeys,
 
 ## Push and app modules
 
-FCM token may be supplied during session bootstrap, but server-side FCM delivery is not connected yet. Use the notification inbox endpoint as the current API source. Relationship, calendar, dreams, love notes, memories, and encrypted scheduled-message endpoints are summarized in [API reference](API_REFERENCE.md).
+FCM token may be supplied during session bootstrap. Server-side FCM delivery runs from the scheduled Worker job using a Firebase service account. The service-account email and private key are unset until provisioned, so push delivery remains inactive. Payloads are generic and include IDs only. Use the notification inbox endpoint as the durable source. Relationship, calendar, dreams, love notes, memories, and encrypted scheduled-message endpoints are summarized in [API reference](API_REFERENCE.md).
 
 ## Network configuration
 

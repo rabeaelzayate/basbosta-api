@@ -78,7 +78,7 @@ authenticationRoutes.post("/session", requireFirebaseIdentity, async (c) => {
     `INSERT INTO devices (id, user_id, device_name, platform, fcm_token)
      VALUES (?, ?, ?, ?, ?)
      ON CONFLICT(id) DO UPDATE SET device_name = excluded.device_name,
-       platform = excluded.platform, fcm_token = excluded.fcm_token,
+       platform = excluded.platform, fcm_token = COALESCE(excluded.fcm_token, devices.fcm_token),
        revoked_at = NULL, last_seen_at = strftime('%Y-%m-%dT%H:%M:%fZ','now')
      WHERE devices.user_id = excluded.user_id
      RETURNING id`,

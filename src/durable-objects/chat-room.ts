@@ -55,7 +55,7 @@ export class ChatRoom extends DurableObject {
         await request.json().catch(() => null),
       );
       if (!event.success) return new Response("Invalid event", { status: 400 });
-      this.broadcast({ ...event.data, at: new Date().toISOString() });
+      await this.broadcast({ ...event.data, at: new Date().toISOString() });
       return new Response(null, { status: 204 });
     }
     if (request.headers.get("Upgrade")?.toLowerCase() !== "websocket")
@@ -99,16 +99,7 @@ export class ChatRoom extends DurableObject {
       socket.close(1008, "Unsupported event");
       return;
     }
-    const active = await this.bindings.DB.prepare(
-      `SELECT 1 FROM sessions s JOIN users u ON u.id = s.user_id
-       JOIN devices d ON d.id = s.device_id
-       WHERE s.id = ? AND s.user_id = ? AND s.revoked_at IS NULL
-         AND s.expires_at > strftime('%Y-%m-%dT%H:%M:%fZ','now')
-         AND u.is_active = 1 AND d.revoked_at IS NULL LIMIT 1`,
-    )
-      .bind(identity.sessionId, identity.userId)
-      .first();
-    if (!active) {
+    if (!(await this.isActive(identity))) {
       socket.close(1008, "Session revoked");
       return;
     }
@@ -123,14 +114,14 @@ export class ChatRoom extends DurableObject {
       if (identity.lastTypingAt && now - identity.lastTypingAt < 1_500) return;
       identity.lastTypingAt = now;
       socket.serializeAttachment(identity);
-      this.broadcastToOthers(identity.userId, {
+      await this.broadcastToOthers(identity.userId, {
         type: "user.typing",
         userId: identity.userId,
       });
       return;
     }
     if (event.data.type === "stop_typing") {
-      this.broadcastToOthers(identity.userId, {
+      await this.broadcastToOthers(identity.userId, {
         type: "user.stop_typing",
         userId: identity.userId,
       });
@@ -156,7 +147,7 @@ export class ChatRoom extends DurableObject {
       socket.send(JSON.stringify({ type: "error", code: "CALL_NOT_FOUND" }));
       return;
     }
-    this.broadcastToOthers(identity.userId, {
+    await this.broadcastToOthers(identity.userId, {
       type: "call.signal",
       callId: event.data.callId,
       signal: event.data.signal,
@@ -164,7 +155,11 @@ export class ChatRoom extends DurableObject {
     });
   }
 
-  webSocketClose(socket: WebSocket, code: number, reason: string): void {
+  async webSocketClose(
+    socket: WebSocket,
+    code: number,
+    reason: string,
+  ): Promise<void> {
     const identity = identityFromAttachment(socket.deserializeAttachment());
     socket.close(code, reason);
     if (
@@ -172,13 +167,13 @@ export class ChatRoom extends DurableObject {
       this.socketsForUser(identity.userId).filter((item) => item !== socket)
         .length === 0
     )
-      this.broadcastToOthers(identity.userId, {
+      await this.broadcastToOthers(identity.userId, {
         type: "user.offline",
         userId: identity.userId,
       });
   }
 
-  webSocketError(socket: WebSocket): void {
+  async webSocketError(socket: WebSocket): Promise<void> {
     const identity = identityFromAttachment(socket.deserializeAttachment());
     socket.close(1011, "Connection error");
     if (
@@ -186,7 +181,7 @@ export class ChatRoom extends DurableObject {
       this.socketsForUser(identity.userId).filter((item) => item !== socket)
         .length === 0
     )
-      this.broadcastToOthers(identity.userId, {
+      await this.broadcastToOthers(identity.userId, {
         type: "user.offline",
         userId: identity.userId,
       });
@@ -202,15 +197,30 @@ export class ChatRoom extends DurableObject {
       );
   }
 
-  private broadcastToOthers(
+  private async isActive(identity: SocketIdentity): Promise<boolean> {
+    const active = await this.bindings.DB.prepare(
+      `SELECT 1 FROM sessions s JOIN users u ON u.id = s.user_id
+       JOIN devices d ON d.id = s.device_id
+       WHERE s.id = ? AND s.user_id = ? AND s.device_id = ? AND s.revoked_at IS NULL
+         AND s.expires_at > strftime('%Y-%m-%dT%H:%M:%fZ','now')
+         AND u.is_active = 1 AND d.revoked_at IS NULL LIMIT 1`,
+    )
+      .bind(identity.sessionId, identity.userId, identity.deviceId)
+      .first();
+    return Boolean(active);
+  }
+
+  private async broadcastToOthers(
     userId: string,
     event: Record<string, unknown>,
-  ): void {
+  ): Promise<void> {
     for (const socket of this.ctx.getWebSockets()) {
-      if (
-        identityFromAttachment(socket.deserializeAttachment())?.userId !==
-        userId
-      ) {
+      const identity = identityFromAttachment(socket.deserializeAttachment());
+      if (!identity) {
+        socket.close(1008, "Invalid session");
+      } else if (!(await this.isActive(identity))) {
+        socket.close(1008, "Session revoked");
+      } else if (identity.userId !== userId) {
         try {
           socket.send(JSON.stringify(event));
         } catch {
@@ -220,12 +230,19 @@ export class ChatRoom extends DurableObject {
     }
   }
 
-  private broadcast(event: Record<string, unknown>): void {
+  private async broadcast(event: Record<string, unknown>): Promise<void> {
     for (const socket of this.ctx.getWebSockets()) {
-      try {
-        socket.send(JSON.stringify(event));
-      } catch {
-        socket.close(1011, "Delivery failed");
+      const identity = identityFromAttachment(socket.deserializeAttachment());
+      if (!identity) {
+        socket.close(1008, "Invalid session");
+      } else if (!(await this.isActive(identity))) {
+        socket.close(1008, "Session revoked");
+      } else {
+        try {
+          socket.send(JSON.stringify(event));
+        } catch {
+          socket.close(1011, "Delivery failed");
+        }
       }
     }
   }

@@ -1,6 +1,6 @@
 # API reference
 
-All routes use the `/api/v1` prefix and JSON unless a route streams media. Protected routes require both `Authorization: Bearer <Firebase ID token>` and `X-Basbosta-Session: <opaque app session>`. Errors use `{ "success": false, "code": "...", "message": "..." }`. Responses may include `X-Request-ID`.
+All routes use the `/api/v1` prefix and JSON unless a route streams media. Protected routes require both `Authorization: Bearer <Firebase ID token>` and `X-Basbosta-Session: <opaque app session>`. Errors use `{ "success": false, "code": "...", "message": "..." }`. Responses may include `X-Request-ID`. The generated [OpenAPI specification](openapi.json) and [Postman collection](postman/Basbosta.postman_collection.json) enumerate every registered HTTP route. Their write-request templates need the payloads below or the route's Zod schema.
 
 ## Public status and session bootstrap
 
@@ -18,7 +18,7 @@ The session route still requires an allowlisted Firebase identity and an active 
 | Prefix                       | Main operations                                                                                                                         |
 | ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
 | `/api/v1/auth`               | `GET /me`, `POST /logout`, `POST /logout-all`, `GET /sessions`, `DELETE /sessions/:id`, `GET /devices`, `DELETE /devices/:id`           |
-| `/api/v1/users`              | Profile read/update and user settings read/update                                                                                       |
+| `/api/v1/users`              | Profile read/update, avatar assignment/removal by completed attachment ID, partner profile, and user settings read/update               |
 | `/api/v1/conversation`       | Private conversation details, per-user settings, and statistics                                                                         |
 | `/api/v1/messages`           | Cursor history, `GET /sync?afterSequence=`, unread count, send, fetch, edit, delete, reply, reactions, pins, and read/delivery receipts |
 | `/api/v1/realtime`           | `POST /ticket` issues a one-use short-lived WebSocket ticket                                                                            |
@@ -42,4 +42,4 @@ Call `POST /api/v1/realtime/ticket` with both auth headers, then connect to the 
 
 ## Current gaps
 
-This hand-maintained reference summarizes route groups and payload conventions. A complete generated OpenAPI schema and importable Postman collection have not been added. FCM push delivery is not wired, and client-side E2EE and complete WebRTC negotiation remain client/integration work. Live API calls are unavailable until account records are provisioned and a Worker is deployed.
+The generated OpenAPI file is a route inventory with generic request/response envelopes. Payload-specific Zod constraints remain in route modules and the summaries above. FCM delivery code is now implemented using a service-account OAuth flow and generic notification bodies, but remains inactive until Firebase service-account secrets are configured. Delivery has not been verified against a real device. Client-side E2EE and complete WebRTC negotiation remain client/integration work. Privacy export and account deletion APIs are not implemented. Live API calls are unavailable until account records are provisioned and a Worker is deployed.

@@ -1,5 +1,9 @@
 import type { Env } from "../types/env";
 import { enqueuePrivateNotification } from "../lib/notifications";
+import {
+  getFirebaseMessagingToken,
+  sendFirebaseNotification,
+} from "../lib/firebase-messaging";
 
 export async function runScheduledTasks(env: Env): Promise<void> {
   await Promise.all([
@@ -8,7 +12,214 @@ export async function runScheduledTasks(env: Env): Promise<void> {
     markMissedCalls(env),
     expireUploadReservations(env),
     cleanExpiredTickets(env),
+    deliverFirebaseNotifications(env),
   ]);
+}
+
+async function deliverFirebaseNotifications(env: Env): Promise<void> {
+  if (!env.FIREBASE_CLIENT_EMAIL || !env.FIREBASE_PRIVATE_KEY) return;
+  const due = await env.DB.prepare(
+    `SELECT id FROM notification_outbox
+     WHERE (status = 'pending' AND available_at <= strftime('%Y-%m-%dT%H:%M:%fZ','now'))
+        OR (status = 'processing' AND claimed_at < strftime('%Y-%m-%dT%H:%M:%fZ','now','-5 minutes'))
+     ORDER BY available_at LIMIT 25`,
+  ).all<{ id: string }>();
+  let accessToken: string | null = null;
+  for (const item of due.results) {
+    const job = await env.DB.prepare(
+      `UPDATE notification_outbox SET status = 'processing', claimed_at = strftime('%Y-%m-%dT%H:%M:%fZ','now'),
+         attempts = attempts + 1
+       WHERE id = ? AND (status = 'pending' OR
+         (status = 'processing' AND claimed_at < strftime('%Y-%m-%dT%H:%M:%fZ','now','-5 minutes')))
+         AND available_at <= strftime('%Y-%m-%dT%H:%M:%fZ','now')
+       RETURNING id, idempotency_key AS idempotencyKey, user_id AS userId,
+                 notification_type AS notificationType, data_json AS dataJson, attempts`,
+    )
+      .bind(item.id)
+      .first<{
+        id: string;
+        idempotencyKey: string;
+        userId: string;
+        notificationType: string;
+        dataJson: string;
+        attempts: number;
+      }>();
+    if (!job) continue;
+    try {
+      const preference = await env.DB.prepare(
+        `SELECT user_settings.notification_preferences AS preferences,
+                user_settings.quiet_hours AS quietHours, users.timezone AS timezone
+         FROM users LEFT JOIN user_settings ON user_settings.user_id = users.id
+         WHERE users.id = ? AND users.is_active = 1`,
+      )
+        .bind(job.userId)
+        .first<{
+          preferences: string | null;
+          quietHours: string | null;
+          timezone: string;
+        }>();
+      const prefs = JSON.parse(preference?.preferences ?? "{}") as Record<
+        string,
+        unknown
+      >;
+      const preferenceKey =
+        job.notificationType === "message"
+          ? "messages"
+          : job.notificationType === "incoming_call" ||
+              job.notificationType === "missed_call"
+            ? "calls"
+            : job.notificationType === "love_note"
+              ? "loveNotes"
+              : job.notificationType === "memory"
+                ? "memories"
+                : "reminders";
+      if (prefs[preferenceKey] === false || !preference) {
+        await completeNotification(env, job.id);
+        continue;
+      }
+      if (
+        prefs.quietHoursEnabled === true &&
+        preference.quietHours &&
+        isQuietHours(preference.quietHours, preference.timezone)
+      ) {
+        await env.DB.prepare(
+          `UPDATE notification_outbox SET status = 'pending', claimed_at = NULL,
+             available_at = strftime('%Y-%m-%dT%H:%M:%fZ','now','+15 minutes')
+           WHERE id = ? AND status = 'processing'`,
+        )
+          .bind(job.id)
+          .run();
+        continue;
+      }
+      const notification = await env.DB.prepare(
+        `SELECT title, body FROM notifications
+         WHERE user_id = ? AND idempotency_key = ? LIMIT 1`,
+      )
+        .bind(job.userId, job.idempotencyKey)
+        .first<{ title: string; body: string }>();
+      const devices = await env.DB.prepare(
+        `SELECT devices.id, devices.fcm_token AS fcmToken FROM devices
+         JOIN sessions ON sessions.device_id = devices.id
+         WHERE devices.user_id = ? AND devices.revoked_at IS NULL
+           AND devices.fcm_token IS NOT NULL AND sessions.revoked_at IS NULL
+           AND sessions.expires_at > strftime('%Y-%m-%dT%H:%M:%fZ','now')
+         GROUP BY devices.id`,
+      )
+        .bind(job.userId)
+        .all<{ id: string; fcmToken: string }>();
+      if (!notification || devices.results.length === 0) {
+        await completeNotification(env, job.id);
+        continue;
+      }
+      accessToken ??= await getFirebaseMessagingToken(env);
+      if (!accessToken) {
+        await env.DB.prepare(
+          `UPDATE notification_outbox SET status = 'pending', claimed_at = NULL,
+             available_at = strftime('%Y-%m-%dT%H:%M:%fZ','now','+5 minutes'), last_error_code = 'FCM_NOT_CONFIGURED'
+           WHERE id = ? AND status = 'processing'`,
+        )
+          .bind(job.id)
+          .run();
+        return;
+      }
+      const rawData = JSON.parse(job.dataJson) as Record<string, unknown>;
+      const data = Object.fromEntries(
+        Object.entries(rawData).flatMap(([key, value]) =>
+          ["string", "number", "boolean"].includes(typeof value)
+            ? [[key, String(value)]]
+            : [],
+        ),
+      );
+      data.notificationId = job.id;
+      data.idempotencyKey = job.idempotencyKey;
+      let shouldRetry = false;
+      for (const device of devices.results) {
+        const result = await sendFirebaseNotification(
+          env,
+          accessToken,
+          device.fcmToken,
+          notification.title,
+          notification.body,
+          data,
+        );
+        if (result === "retry") shouldRetry = true;
+        if (result === "invalid_token")
+          await env.DB.prepare(
+            "UPDATE devices SET fcm_token = NULL WHERE id = ? AND fcm_token = ?",
+          )
+            .bind(device.id, device.fcmToken)
+            .run();
+      }
+      if (shouldRetry && job.attempts < 8)
+        await env.DB.prepare(
+          `UPDATE notification_outbox SET status = 'pending', claimed_at = NULL,
+             available_at = strftime('%Y-%m-%dT%H:%M:%fZ','now', ?), last_error_code = 'FCM_DELIVERY_FAILED'
+           WHERE id = ? AND status = 'processing'`,
+        )
+          .bind(`+${Math.min(60, 2 ** job.attempts)} minutes`, job.id)
+          .run();
+      else if (shouldRetry)
+        await env.DB.prepare(
+          `UPDATE notification_outbox SET status = 'failed', claimed_at = NULL, last_error_code = 'FCM_RETRIES_EXHAUSTED'
+           WHERE id = ? AND status = 'processing'`,
+        )
+          .bind(job.id)
+          .run();
+      else await completeNotification(env, job.id);
+    } catch {
+      if (job.attempts < 8)
+        await env.DB.prepare(
+          `UPDATE notification_outbox SET status = 'pending', claimed_at = NULL,
+             available_at = strftime('%Y-%m-%dT%H:%M:%fZ','now', ?), last_error_code = 'FCM_DELIVERY_FAILED'
+           WHERE id = ? AND status = 'processing'`,
+        )
+          .bind(`+${Math.min(60, 2 ** job.attempts)} minutes`, job.id)
+          .run();
+      else
+        await env.DB.prepare(
+          `UPDATE notification_outbox SET status = 'failed', claimed_at = NULL, last_error_code = 'FCM_RETRIES_EXHAUSTED'
+           WHERE id = ? AND status = 'processing'`,
+        )
+          .bind(job.id)
+          .run();
+    }
+  }
+}
+
+function isQuietHours(value: string, timezone: string): boolean {
+  try {
+    const quiet = JSON.parse(value) as { start?: string; end?: string };
+    if (!quiet.start || !quiet.end) return false;
+    const parts = new Intl.DateTimeFormat("en-GB", {
+      timeZone: timezone,
+      hour: "2-digit",
+      minute: "2-digit",
+      hourCycle: "h23",
+    }).formatToParts(new Date());
+    const localMinutes =
+      Number(parts.find((part) => part.type === "hour")?.value ?? 0) * 60 +
+      Number(parts.find((part) => part.type === "minute")?.value ?? 0);
+    const toMinutes = (time: string) => {
+      const [hour, minute] = time.split(":").map(Number);
+      return hour * 60 + minute;
+    };
+    const start = toMinutes(quiet.start);
+    const end = toMinutes(quiet.end);
+    return start <= end
+      ? localMinutes >= start && localMinutes < end
+      : localMinutes >= start || localMinutes < end;
+  } catch {
+    return false;
+  }
+}
+
+async function completeNotification(env: Env, id: string): Promise<void> {
+  await env.DB.prepare(
+    `UPDATE notification_outbox SET status = 'sent', claimed_at = NULL, last_error_code = NULL
+     WHERE id = ? AND status = 'processing'`,
+  )
+    .bind(id)
+    .run();
 }
 
 async function processScheduledMessages(env: Env): Promise<void> {

@@ -1,0 +1,5070 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Basbosta API",
+    "version": "1.0.0",
+    "description": "Private two-user API. Request fields are documented in API_REFERENCE.md and each module's Zod schema."
+  },
+  "servers": [
+    {
+      "url": "https://basbosta-api.YOUR_SUBDOMAIN.workers.dev"
+    }
+  ],
+  "security": [
+    {
+      "FirebaseBearer": [],
+      "BasbostaSession": []
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "FirebaseBearer": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "Firebase ID token"
+      },
+      "BasbostaSession": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-Basbosta-Session"
+      }
+    },
+    "schemas": {
+      "SuccessResponse": {
+        "type": "object",
+        "required": [
+          "success"
+        ],
+        "properties": {
+          "success": {
+            "const": true
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {}
+        }
+      },
+      "ErrorResponse": {
+        "type": "object",
+        "required": [
+          "success",
+          "code",
+          "message"
+        ],
+        "properties": {
+          "success": {
+            "const": false
+          },
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "requestId": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "paths": {
+    "/api/v1/attachments/{id}": {
+      "delete": {
+        "operationId": "deleteApiV1AttachmentsId",
+        "summary": "DELETE /api/v1/attachments/{id}",
+        "tags": [
+          "attachments"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ]
+      }
+    },
+    "/api/v1/auth/devices/{id}": {
+      "delete": {
+        "operationId": "deleteApiV1AuthDevicesId",
+        "summary": "DELETE /api/v1/auth/devices/{id}",
+        "tags": [
+          "authentication"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ]
+      }
+    },
+    "/api/v1/auth/sessions/{id}": {
+      "delete": {
+        "operationId": "deleteApiV1AuthSessionsId",
+        "summary": "DELETE /api/v1/auth/sessions/{id}",
+        "tags": [
+          "authentication"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ]
+      }
+    },
+    "/api/v1/calendar/events/{id}": {
+      "delete": {
+        "operationId": "deleteApiV1CalendarEventsId",
+        "summary": "DELETE /api/v1/calendar/events/{id}",
+        "tags": [
+          "calendar"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ]
+      },
+      "get": {
+        "operationId": "getApiV1CalendarEventsId",
+        "summary": "GET /api/v1/calendar/events/{id}",
+        "tags": [
+          "calendar"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "patchApiV1CalendarEventsId",
+        "summary": "PATCH /api/v1/calendar/events/{id}",
+        "tags": [
+          "calendar"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "description": "See API_REFERENCE.md for the request fields for this route.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/dreams/{id}": {
+      "delete": {
+        "operationId": "deleteApiV1DreamsId",
+        "summary": "DELETE /api/v1/dreams/{id}",
+        "tags": [
+          "dreams"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ]
+      },
+      "get": {
+        "operationId": "getApiV1DreamsId",
+        "summary": "GET /api/v1/dreams/{id}",
+        "tags": [
+          "dreams"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "patchApiV1DreamsId",
+        "summary": "PATCH /api/v1/dreams/{id}",
+        "tags": [
+          "dreams"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "description": "See API_REFERENCE.md for the request fields for this route.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/encryption/devices/{id}": {
+      "delete": {
+        "operationId": "deleteApiV1EncryptionDevicesId",
+        "summary": "DELETE /api/v1/encryption/devices/{id}",
+        "tags": [
+          "encryption"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ]
+      }
+    },
+    "/api/v1/love-notes/{id}": {
+      "delete": {
+        "operationId": "deleteApiV1LoveNotesId",
+        "summary": "DELETE /api/v1/love-notes/{id}",
+        "tags": [
+          "love-notes"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ]
+      },
+      "get": {
+        "operationId": "getApiV1LoveNotesId",
+        "summary": "GET /api/v1/love-notes/{id}",
+        "tags": [
+          "love-notes"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ]
+      }
+    },
+    "/api/v1/memories/albums/{id}": {
+      "delete": {
+        "operationId": "deleteApiV1MemoriesAlbumsId",
+        "summary": "DELETE /api/v1/memories/albums/{id}",
+        "tags": [
+          "memories"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ]
+      },
+      "get": {
+        "operationId": "getApiV1MemoriesAlbumsId",
+        "summary": "GET /api/v1/memories/albums/{id}",
+        "tags": [
+          "memories"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "patchApiV1MemoriesAlbumsId",
+        "summary": "PATCH /api/v1/memories/albums/{id}",
+        "tags": [
+          "memories"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "description": "See API_REFERENCE.md for the request fields for this route.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/memories/{id}": {
+      "delete": {
+        "operationId": "deleteApiV1MemoriesId",
+        "summary": "DELETE /api/v1/memories/{id}",
+        "tags": [
+          "memories"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ]
+      },
+      "get": {
+        "operationId": "getApiV1MemoriesId",
+        "summary": "GET /api/v1/memories/{id}",
+        "tags": [
+          "memories"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "patchApiV1MemoriesId",
+        "summary": "PATCH /api/v1/memories/{id}",
+        "tags": [
+          "memories"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "description": "See API_REFERENCE.md for the request fields for this route.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/memories/{id}/favorite": {
+      "delete": {
+        "operationId": "deleteApiV1MemoriesIdFavorite",
+        "summary": "DELETE /api/v1/memories/{id}/favorite",
+        "tags": [
+          "memories"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ]
+      },
+      "post": {
+        "operationId": "postApiV1MemoriesIdFavorite",
+        "summary": "POST /api/v1/memories/{id}/favorite",
+        "tags": [
+          "memories"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "See API_REFERENCE.md for the request fields for this route.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/messages/{id}": {
+      "delete": {
+        "operationId": "deleteApiV1MessagesId",
+        "summary": "DELETE /api/v1/messages/{id}",
+        "tags": [
+          "messages"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ]
+      },
+      "get": {
+        "operationId": "getApiV1MessagesId",
+        "summary": "GET /api/v1/messages/{id}",
+        "tags": [
+          "messages"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "patchApiV1MessagesId",
+        "summary": "PATCH /api/v1/messages/{id}",
+        "tags": [
+          "messages"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "description": "See API_REFERENCE.md for the request fields for this route.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/messages/{id}/pin": {
+      "delete": {
+        "operationId": "deleteApiV1MessagesIdPin",
+        "summary": "DELETE /api/v1/messages/{id}/pin",
+        "tags": [
+          "messages"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ]
+      },
+      "post": {
+        "operationId": "postApiV1MessagesIdPin",
+        "summary": "POST /api/v1/messages/{id}/pin",
+        "tags": [
+          "messages"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "See API_REFERENCE.md for the request fields for this route.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/messages/{id}/reactions": {
+      "delete": {
+        "operationId": "deleteApiV1MessagesIdReactions",
+        "summary": "DELETE /api/v1/messages/{id}/reactions",
+        "tags": [
+          "messages"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ]
+      },
+      "post": {
+        "operationId": "postApiV1MessagesIdReactions",
+        "summary": "POST /api/v1/messages/{id}/reactions",
+        "tags": [
+          "messages"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "See API_REFERENCE.md for the request fields for this route.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/profile/avatar": {
+      "delete": {
+        "operationId": "deleteApiV1ProfileAvatar",
+        "summary": "DELETE /api/v1/profile/avatar",
+        "tags": [
+          "users"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ]
+      },
+      "post": {
+        "operationId": "postApiV1ProfileAvatar",
+        "summary": "POST /api/v1/profile/avatar",
+        "tags": [
+          "users"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "See API_REFERENCE.md for the request fields for this route.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/relationship/milestones/{id}": {
+      "delete": {
+        "operationId": "deleteApiV1RelationshipMilestonesId",
+        "summary": "DELETE /api/v1/relationship/milestones/{id}",
+        "tags": [
+          "relationship"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "patchApiV1RelationshipMilestonesId",
+        "summary": "PATCH /api/v1/relationship/milestones/{id}",
+        "tags": [
+          "relationship"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "description": "See API_REFERENCE.md for the request fields for this route.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/scheduled-messages/{id}": {
+      "delete": {
+        "operationId": "deleteApiV1ScheduledMessagesId",
+        "summary": "DELETE /api/v1/scheduled-messages/{id}",
+        "tags": [
+          "scheduled-messages"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "patchApiV1ScheduledMessagesId",
+        "summary": "PATCH /api/v1/scheduled-messages/{id}",
+        "tags": [
+          "scheduled-messages"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "description": "See API_REFERENCE.md for the request fields for this route.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1": {
+      "get": {
+        "operationId": "getApiV1",
+        "summary": "GET /api/v1",
+        "tags": [
+          "API root"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": []
+      }
+    },
+    "/api/v1/attachments/usage": {
+      "get": {
+        "operationId": "getApiV1AttachmentsUsage",
+        "summary": "GET /api/v1/attachments/usage",
+        "tags": [
+          "attachments"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ]
+      }
+    },
+    "/api/v1/attachments/{id}/download": {
+      "get": {
+        "operationId": "getApiV1AttachmentsIdDownload",
+        "summary": "GET /api/v1/attachments/{id}/download",
+        "tags": [
+          "attachments"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ]
+      }
+    },
+    "/api/v1/auth/devices": {
+      "get": {
+        "operationId": "getApiV1AuthDevices",
+        "summary": "GET /api/v1/auth/devices",
+        "tags": [
+          "authentication"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ]
+      }
+    },
+    "/api/v1/auth/me": {
+      "get": {
+        "operationId": "getApiV1AuthMe",
+        "summary": "GET /api/v1/auth/me",
+        "tags": [
+          "authentication"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ]
+      }
+    },
+    "/api/v1/auth/sessions": {
+      "get": {
+        "operationId": "getApiV1AuthSessions",
+        "summary": "GET /api/v1/auth/sessions",
+        "tags": [
+          "authentication"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ]
+      }
+    },
+    "/api/v1/calendar/events": {
+      "get": {
+        "operationId": "getApiV1CalendarEvents",
+        "summary": "GET /api/v1/calendar/events",
+        "tags": [
+          "calendar"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ]
+      },
+      "post": {
+        "operationId": "postApiV1CalendarEvents",
+        "summary": "POST /api/v1/calendar/events",
+        "tags": [
+          "calendar"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "See API_REFERENCE.md for the request fields for this route.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/calendar/upcoming": {
+      "get": {
+        "operationId": "getApiV1CalendarUpcoming",
+        "summary": "GET /api/v1/calendar/upcoming",
+        "tags": [
+          "calendar"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ]
+      }
+    },
+    "/api/v1/calls": {
+      "get": {
+        "operationId": "getApiV1Calls",
+        "summary": "GET /api/v1/calls",
+        "tags": [
+          "calls"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ]
+      },
+      "post": {
+        "operationId": "postApiV1Calls",
+        "summary": "POST /api/v1/calls",
+        "tags": [
+          "calls"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "See API_REFERENCE.md for the request fields for this route.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/calls/ice-config": {
+      "get": {
+        "operationId": "getApiV1CallsIceConfig",
+        "summary": "GET /api/v1/calls/ice-config",
+        "tags": [
+          "calls"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ]
+      }
+    },
+    "/api/v1/calls/{id}": {
+      "get": {
+        "operationId": "getApiV1CallsId",
+        "summary": "GET /api/v1/calls/{id}",
+        "tags": [
+          "calls"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ]
+      }
+    },
+    "/api/v1/conversation": {
+      "get": {
+        "operationId": "getApiV1Conversation",
+        "summary": "GET /api/v1/conversation",
+        "tags": [
+          "conversations"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ]
+      }
+    },
+    "/api/v1/conversation/statistics": {
+      "get": {
+        "operationId": "getApiV1ConversationStatistics",
+        "summary": "GET /api/v1/conversation/statistics",
+        "tags": [
+          "conversations"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ]
+      }
+    },
+    "/api/v1/dreams": {
+      "get": {
+        "operationId": "getApiV1Dreams",
+        "summary": "GET /api/v1/dreams",
+        "tags": [
+          "dreams"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ]
+      },
+      "post": {
+        "operationId": "postApiV1Dreams",
+        "summary": "POST /api/v1/dreams",
+        "tags": [
+          "dreams"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "See API_REFERENCE.md for the request fields for this route.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/dreams/statistics": {
+      "get": {
+        "operationId": "getApiV1DreamsStatistics",
+        "summary": "GET /api/v1/dreams/statistics",
+        "tags": [
+          "dreams"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ]
+      }
+    },
+    "/api/v1/encryption/devices": {
+      "get": {
+        "operationId": "getApiV1EncryptionDevices",
+        "summary": "GET /api/v1/encryption/devices",
+        "tags": [
+          "encryption"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ]
+      },
+      "post": {
+        "operationId": "postApiV1EncryptionDevices",
+        "summary": "POST /api/v1/encryption/devices",
+        "tags": [
+          "encryption"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "See API_REFERENCE.md for the request fields for this route.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/encryption/keys/{userId}": {
+      "get": {
+        "operationId": "getApiV1EncryptionKeysUserId",
+        "summary": "GET /api/v1/encryption/keys/{userId}",
+        "tags": [
+          "encryption"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ]
+      }
+    },
+    "/api/v1/love-notes": {
+      "get": {
+        "operationId": "getApiV1LoveNotes",
+        "summary": "GET /api/v1/love-notes",
+        "tags": [
+          "love-notes"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ]
+      },
+      "post": {
+        "operationId": "postApiV1LoveNotes",
+        "summary": "POST /api/v1/love-notes",
+        "tags": [
+          "love-notes"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "See API_REFERENCE.md for the request fields for this route.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/memories": {
+      "get": {
+        "operationId": "getApiV1Memories",
+        "summary": "GET /api/v1/memories",
+        "tags": [
+          "memories"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ]
+      },
+      "post": {
+        "operationId": "postApiV1Memories",
+        "summary": "POST /api/v1/memories",
+        "tags": [
+          "memories"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "See API_REFERENCE.md for the request fields for this route.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/memories/albums": {
+      "get": {
+        "operationId": "getApiV1MemoriesAlbums",
+        "summary": "GET /api/v1/memories/albums",
+        "tags": [
+          "memories"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ]
+      },
+      "post": {
+        "operationId": "postApiV1MemoriesAlbums",
+        "summary": "POST /api/v1/memories/albums",
+        "tags": [
+          "memories"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "See API_REFERENCE.md for the request fields for this route.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/memories/timeline": {
+      "get": {
+        "operationId": "getApiV1MemoriesTimeline",
+        "summary": "GET /api/v1/memories/timeline",
+        "tags": [
+          "memories"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ]
+      }
+    },
+    "/api/v1/messages": {
+      "get": {
+        "operationId": "getApiV1Messages",
+        "summary": "GET /api/v1/messages",
+        "tags": [
+          "messages"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ]
+      },
+      "post": {
+        "operationId": "postApiV1Messages",
+        "summary": "POST /api/v1/messages",
+        "tags": [
+          "messages"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "See API_REFERENCE.md for the request fields for this route.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/messages/pinned": {
+      "get": {
+        "operationId": "getApiV1MessagesPinned",
+        "summary": "GET /api/v1/messages/pinned",
+        "tags": [
+          "messages"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ]
+      }
+    },
+    "/api/v1/messages/sync": {
+      "get": {
+        "operationId": "getApiV1MessagesSync",
+        "summary": "GET /api/v1/messages/sync",
+        "tags": [
+          "messages"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ]
+      }
+    },
+    "/api/v1/messages/unread-count": {
+      "get": {
+        "operationId": "getApiV1MessagesUnreadCount",
+        "summary": "GET /api/v1/messages/unread-count",
+        "tags": [
+          "messages"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ]
+      }
+    },
+    "/api/v1/notifications": {
+      "get": {
+        "operationId": "getApiV1Notifications",
+        "summary": "GET /api/v1/notifications",
+        "tags": [
+          "notifications"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ]
+      }
+    },
+    "/api/v1/partner/profile": {
+      "get": {
+        "operationId": "getApiV1PartnerProfile",
+        "summary": "GET /api/v1/partner/profile",
+        "tags": [
+          "users"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ]
+      }
+    },
+    "/api/v1/profile": {
+      "get": {
+        "operationId": "getApiV1Profile",
+        "summary": "GET /api/v1/profile",
+        "tags": [
+          "users"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "patchApiV1Profile",
+        "summary": "PATCH /api/v1/profile",
+        "tags": [
+          "users"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "description": "See API_REFERENCE.md for the request fields for this route.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/realtime": {
+      "get": {
+        "operationId": "getApiV1Realtime",
+        "summary": "GET /api/v1/realtime",
+        "tags": [
+          "realtime"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ]
+      }
+    },
+    "/api/v1/relationship": {
+      "get": {
+        "operationId": "getApiV1Relationship",
+        "summary": "GET /api/v1/relationship",
+        "tags": [
+          "relationship"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "patchApiV1Relationship",
+        "summary": "PATCH /api/v1/relationship",
+        "tags": [
+          "relationship"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "description": "See API_REFERENCE.md for the request fields for this route.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/relationship/countdowns": {
+      "get": {
+        "operationId": "getApiV1RelationshipCountdowns",
+        "summary": "GET /api/v1/relationship/countdowns",
+        "tags": [
+          "relationship"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ]
+      }
+    },
+    "/api/v1/relationship/milestones": {
+      "get": {
+        "operationId": "getApiV1RelationshipMilestones",
+        "summary": "GET /api/v1/relationship/milestones",
+        "tags": [
+          "relationship"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ]
+      },
+      "post": {
+        "operationId": "postApiV1RelationshipMilestones",
+        "summary": "POST /api/v1/relationship/milestones",
+        "tags": [
+          "relationship"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "See API_REFERENCE.md for the request fields for this route.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/relationship/statistics": {
+      "get": {
+        "operationId": "getApiV1RelationshipStatistics",
+        "summary": "GET /api/v1/relationship/statistics",
+        "tags": [
+          "relationship"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ]
+      }
+    },
+    "/api/v1/scheduled-messages": {
+      "get": {
+        "operationId": "getApiV1ScheduledMessages",
+        "summary": "GET /api/v1/scheduled-messages",
+        "tags": [
+          "scheduled-messages"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ]
+      },
+      "post": {
+        "operationId": "postApiV1ScheduledMessages",
+        "summary": "POST /api/v1/scheduled-messages",
+        "tags": [
+          "scheduled-messages"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "See API_REFERENCE.md for the request fields for this route.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/settings": {
+      "get": {
+        "operationId": "getApiV1Settings",
+        "summary": "GET /api/v1/settings",
+        "tags": [
+          "users"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "patchApiV1Settings",
+        "summary": "PATCH /api/v1/settings",
+        "tags": [
+          "users"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "description": "See API_REFERENCE.md for the request fields for this route.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/usage": {
+      "get": {
+        "operationId": "getApiV1Usage",
+        "summary": "GET /api/v1/usage",
+        "tags": [
+          "usage"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ]
+      }
+    },
+    "/api/v1/usage/limits": {
+      "get": {
+        "operationId": "getApiV1UsageLimits",
+        "summary": "GET /api/v1/usage/limits",
+        "tags": [
+          "usage"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ]
+      }
+    },
+    "/api/v1/usage/notifications": {
+      "get": {
+        "operationId": "getApiV1UsageNotifications",
+        "summary": "GET /api/v1/usage/notifications",
+        "tags": [
+          "usage"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ]
+      }
+    },
+    "/api/v1/usage/requests": {
+      "get": {
+        "operationId": "getApiV1UsageRequests",
+        "summary": "GET /api/v1/usage/requests",
+        "tags": [
+          "usage"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ]
+      }
+    },
+    "/api/v1/usage/storage": {
+      "get": {
+        "operationId": "getApiV1UsageStorage",
+        "summary": "GET /api/v1/usage/storage",
+        "tags": [
+          "usage"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ]
+      }
+    },
+    "/health": {
+      "get": {
+        "operationId": "getHealth",
+        "summary": "GET /health",
+        "tags": [
+          "Health"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": []
+      }
+    },
+    "/ready": {
+      "get": {
+        "operationId": "getReady",
+        "summary": "GET /ready",
+        "tags": [
+          "Readiness"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": []
+      }
+    },
+    "/api/v1/conversation/settings": {
+      "patch": {
+        "operationId": "patchApiV1ConversationSettings",
+        "summary": "PATCH /api/v1/conversation/settings",
+        "tags": [
+          "conversations"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "description": "See API_REFERENCE.md for the request fields for this route.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/notifications/{id}/read": {
+      "patch": {
+        "operationId": "patchApiV1NotificationsIdRead",
+        "summary": "PATCH /api/v1/notifications/{id}/read",
+        "tags": [
+          "notifications"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "description": "See API_REFERENCE.md for the request fields for this route.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/attachments/initiate": {
+      "post": {
+        "operationId": "postApiV1AttachmentsInitiate",
+        "summary": "POST /api/v1/attachments/initiate",
+        "tags": [
+          "attachments"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "See API_REFERENCE.md for the request fields for this route.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/attachments/{id}/complete": {
+      "post": {
+        "operationId": "postApiV1AttachmentsIdComplete",
+        "summary": "POST /api/v1/attachments/{id}/complete",
+        "tags": [
+          "attachments"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "See API_REFERENCE.md for the request fields for this route.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/attachments/{id}/upload": {
+      "post": {
+        "operationId": "postApiV1AttachmentsIdUpload",
+        "summary": "POST /api/v1/attachments/{id}/upload",
+        "tags": [
+          "attachments"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "See API_REFERENCE.md for the request fields for this route.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/logout": {
+      "post": {
+        "operationId": "postApiV1AuthLogout",
+        "summary": "POST /api/v1/auth/logout",
+        "tags": [
+          "authentication"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ]
+      }
+    },
+    "/api/v1/auth/logout-all": {
+      "post": {
+        "operationId": "postApiV1AuthLogoutAll",
+        "summary": "POST /api/v1/auth/logout-all",
+        "tags": [
+          "authentication"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ]
+      }
+    },
+    "/api/v1/auth/session": {
+      "post": {
+        "operationId": "postApiV1AuthSession",
+        "summary": "POST /api/v1/auth/session",
+        "tags": [
+          "authentication"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "See API_REFERENCE.md for the request fields for this route.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/calls/{id}/accept": {
+      "post": {
+        "operationId": "postApiV1CallsIdAccept",
+        "summary": "POST /api/v1/calls/{id}/accept",
+        "tags": [
+          "calls"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "See API_REFERENCE.md for the request fields for this route.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/calls/{id}/cancel": {
+      "post": {
+        "operationId": "postApiV1CallsIdCancel",
+        "summary": "POST /api/v1/calls/{id}/cancel",
+        "tags": [
+          "calls"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "See API_REFERENCE.md for the request fields for this route.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/calls/{id}/connected": {
+      "post": {
+        "operationId": "postApiV1CallsIdConnected",
+        "summary": "POST /api/v1/calls/{id}/connected",
+        "tags": [
+          "calls"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "See API_REFERENCE.md for the request fields for this route.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/calls/{id}/end": {
+      "post": {
+        "operationId": "postApiV1CallsIdEnd",
+        "summary": "POST /api/v1/calls/{id}/end",
+        "tags": [
+          "calls"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "See API_REFERENCE.md for the request fields for this route.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/calls/{id}/reject": {
+      "post": {
+        "operationId": "postApiV1CallsIdReject",
+        "summary": "POST /api/v1/calls/{id}/reject",
+        "tags": [
+          "calls"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "See API_REFERENCE.md for the request fields for this route.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/dreams/{id}/complete": {
+      "post": {
+        "operationId": "postApiV1DreamsIdComplete",
+        "summary": "POST /api/v1/dreams/{id}/complete",
+        "tags": [
+          "dreams"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "See API_REFERENCE.md for the request fields for this route.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/encryption/prekeys": {
+      "post": {
+        "operationId": "postApiV1EncryptionPrekeys",
+        "summary": "POST /api/v1/encryption/prekeys",
+        "tags": [
+          "encryption"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "See API_REFERENCE.md for the request fields for this route.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/love-notes/{id}/favorite": {
+      "post": {
+        "operationId": "postApiV1LoveNotesIdFavorite",
+        "summary": "POST /api/v1/love-notes/{id}/favorite",
+        "tags": [
+          "love-notes"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "See API_REFERENCE.md for the request fields for this route.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/love-notes/{id}/reaction": {
+      "post": {
+        "operationId": "postApiV1LoveNotesIdReaction",
+        "summary": "POST /api/v1/love-notes/{id}/reaction",
+        "tags": [
+          "love-notes"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "See API_REFERENCE.md for the request fields for this route.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/memories/{id}/reactions": {
+      "post": {
+        "operationId": "postApiV1MemoriesIdReactions",
+        "summary": "POST /api/v1/memories/{id}/reactions",
+        "tags": [
+          "memories"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "See API_REFERENCE.md for the request fields for this route.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/messages/read-all": {
+      "post": {
+        "operationId": "postApiV1MessagesReadAll",
+        "summary": "POST /api/v1/messages/read-all",
+        "tags": [
+          "messages"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "See API_REFERENCE.md for the request fields for this route.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/messages/{id}/delete-for-me": {
+      "post": {
+        "operationId": "postApiV1MessagesIdDeleteForMe",
+        "summary": "POST /api/v1/messages/{id}/delete-for-me",
+        "tags": [
+          "messages"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "See API_REFERENCE.md for the request fields for this route.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/messages/{id}/delivered": {
+      "post": {
+        "operationId": "postApiV1MessagesIdDelivered",
+        "summary": "POST /api/v1/messages/{id}/delivered",
+        "tags": [
+          "messages"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "See API_REFERENCE.md for the request fields for this route.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/messages/{id}/read": {
+      "post": {
+        "operationId": "postApiV1MessagesIdRead",
+        "summary": "POST /api/v1/messages/{id}/read",
+        "tags": [
+          "messages"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "See API_REFERENCE.md for the request fields for this route.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/messages/{id}/reply": {
+      "post": {
+        "operationId": "postApiV1MessagesIdReply",
+        "summary": "POST /api/v1/messages/{id}/reply",
+        "tags": [
+          "messages"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "See API_REFERENCE.md for the request fields for this route.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/notifications/read-all": {
+      "post": {
+        "operationId": "postApiV1NotificationsReadAll",
+        "summary": "POST /api/v1/notifications/read-all",
+        "tags": [
+          "notifications"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ]
+      }
+    },
+    "/api/v1/realtime/ticket": {
+      "post": {
+        "operationId": "postApiV1RealtimeTicket",
+        "summary": "POST /api/v1/realtime/ticket",
+        "tags": [
+          "realtime"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. Some create operations return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication or session required"
+          },
+          "403": {
+            "description": "Account or resource access denied"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "security": [
+          {
+            "FirebaseBearer": [],
+            "BasbostaSession": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "See API_REFERENCE.md for the request fields for this route.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
