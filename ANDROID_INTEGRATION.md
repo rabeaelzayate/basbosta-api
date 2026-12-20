@@ -8,7 +8,7 @@
 4. Send both the current Firebase bearer token and `X-Basbosta-Session` on every protected HTTP request. Refresh the Firebase token through Firebase SDK when needed.
 5. Revoke the session at logout. Use session/device revocation when a device is lost. Remove local secrets after logout.
 
-The backend currently has no provisioned allowlist UIDs or D1 account rows. Authentication will return a configuration/account error until deployment bootstrap is complete.
+The two Firebase accounts and local D1 profile rows are configured. Production authentication will remain unavailable until the matching remote D1 rows and Worker UID secrets are set during deployment.
 
 ## Messaging and reconnect
 

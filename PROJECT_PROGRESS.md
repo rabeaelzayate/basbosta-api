@@ -20,24 +20,23 @@
 - `python scripts/verify-migrations.py` passed with nine migrations and 40 application tables.
 - `pnpm contract:check` validates that generated OpenAPI and Postman artifacts match the registered route inventory.
 - `pnpm audit --prod` completed successfully with no known production dependency vulnerabilities.
-- `pnpm build` passed as a Wrangler dry run. It lists D1 and R2 bindings but deploys nothing.
+- `pnpm build` passed as a Wrangler dry run. It lists D1 and Durable Object bindings. R2 is not configured, so media remains disabled.
 
 ## External state and blockers
 
 - Cloudflare Workers Free and D1 `basbosta-db` exist. D1 ID is `eb63e276-268f-4a29-a704-051a0c2413fb` in `wrangler.jsonc`.
-- Firebase project `basbosta-d08f3` is on Spark, with email/password provider enabled. Authorized account UIDs and local profiles are not provisioned, so API use is closed.
+- Firebase project `basbosta-d08f3` is on Spark, with email/password provider enabled. Two authorized Firebase users are present. Their UIDs and matching profiles are configured locally in ignored `.dev.vars`, and the local D1 bootstrap has two members.
 - Private GitHub repository `rabeaelzayate/basbosta-api` exists. The main branch had successful CI before this local expansion. These new local changes have not yet been pushed.
-- No Worker is deployed and remote migrations are not confirmed. Wrangler login was not completed because the offered broad OAuth grant included billing write access.
+- No Worker is deployed and remote migrations are not confirmed. A 90-day token scoped to Workers Scripts Edit, D1 Edit, and Account Settings Read has been created for deployment. The user must enter it locally because credentials should not be sent in chat.
 - R2 remains inactive. Its activation flow requested permission to charge for usage beyond free allowances. Media endpoints are disabled by default.
 - App notifications are stored in D1. FCM delivery code exists but is inactive without a Firebase service-account credential and has not been verified on Android devices.
 
 ## Remaining work
 
-- Provision the two Firebase accounts and UIDs, bootstrap matching user rows and the private conversation, then configure the Worker allowlist.
-- Obtain an appropriately scoped Cloudflare credential, apply migrations remotely, decide on a free-only media bucket if activation permits it, and deploy only after an explicit deployment confirmation.
+- Apply migrations remotely, bootstrap the two authorized D1 profiles and private conversation, set the Worker UID secrets, and deploy the Worker with media disabled.
 - Configure a Firebase service-account secret and test delivery on an authorized Android device. Complete client-side E2EE and implement/test complete WebRTC negotiation and call lifecycle.
 - Expand tests beyond the eight current route/configuration/FCM mock tests, especially database-backed endpoint and WebSocket integration coverage.
 - Implement privacy exports and a shared-account deletion policy before exposing account deletion.
-- Push current local changes and verify the resulting GitHub Actions run.
+- Push the latest local changes and verify the resulting GitHub Actions run.
 
 No paid subscription, overage authorization, or production deployment has been enabled.

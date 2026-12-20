@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
+    "deploy:free": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/deploy-free.ps1",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "format": "prettier --write \"src/**/*.ts\" \"tests/**/*.ts\" package.json pnpm-lock.yaml pnpm-workspace.yaml tsconfig.json wrangler.jsonc vitest.config.ts eslint.config.js README.md ARCHITECTURE.md SECURITY.md DEPLOYMENT.md PROJECT_PROGRESS.md API_REFERENCE.md ANDROID_INTEGRATION.md DATABASE_ERD.md PROJECT_PROMPT.md PROJECT_PROMPT_ADDENDUM.md \".github/**/*.yml\"",

@@ -6,7 +6,7 @@
 - Firebase project `basbosta-d08f3` is on Spark.
 - No Worker is deployed. The current local changes have not yet been pushed.
 - R2 remains inactive and media is disabled. Do not authorize over-free billing.
-- Firebase allowlist UIDs and matching D1 users/conversation are not provisioned.
+- Two Firebase users exist. Their UIDs and matching local D1 profiles are configured in ignored `.dev.vars`. Production D1 bootstrap is not yet complete.
 
 ## Local verification
 
@@ -25,15 +25,16 @@ pnpm contract:check
 
 ## Safe production checklist
 
-1. Create exactly two authorized Firebase accounts in the Spark project and record the UIDs securely.
-2. Set the two UID variables and provision matching active D1 users, one private conversation, and both memberships. Do not place credentials in source control or chat.
-3. Obtain a least-privilege Cloudflare credential that avoids billing permissions. Current Wrangler OAuth requested billing write, so it was cancelled.
-4. Apply all nine migrations to remote D1 and verify the schema.
-5. Keep `MEDIA_ENABLED=false` unless R2 can be activated without payment or overage authorization. Do not enable TURN on a cost-incurring service.
-6. Configure production secrets and an explicit browser-origin policy if a web client is introduced.
-7. Verify CI, run an integration/security review, and receive explicit confirmation immediately before deploying.
+1. Use the Cloudflare token scoped to Workers Scripts Edit, D1 Edit, and Account Settings Read. It expires after 90 days.
+2. Apply all nine migrations to remote D1 and verify the schema.
+3. Run `python scripts/bootstrap-accounts.py --remote` to create the two active profiles, private conversation, and memberships.
+4. Set `AUTHORIZED_RABEA_UID` and `AUTHORIZED_BASBOSA_UID` as Worker secrets from the ignored local `.dev.vars` values.
+5. Deploy with `APP_ENV=production` and `MEDIA_ENABLED=false`. R2 is unbound and TURN remains disabled.
+6. Verify the health and API root endpoints, then exercise authenticated flows with the two authorized Firebase accounts.
 
-No production deploy should run automatically in CI.
+On Windows, the complete free-only sequence is available through `pnpm deploy:free`. It securely prompts for the Cloudflare token, applies migrations, bootstraps the two profiles, sets UID secrets, and deploys with media disabled. The token is kept only in the PowerShell process environment and removed when the script exits.
+
+No production deploy should run automatically in CI. The scoped token must never be committed or pasted into chat.
 
 ## Firebase push secret setup
 

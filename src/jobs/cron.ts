@@ -379,7 +379,10 @@ async function expireUploadReservations(env: Env): Promise<void> {
      ORDER BY upload_reservations.expires_at LIMIT 100`,
   ).all<{ id: string; objectKey: string }>();
   for (const item of expired.results) {
-    if (env.APP_ENV !== "production" || env.MEDIA_ENABLED === "true")
+    if (
+      env.MEDIA &&
+      (env.APP_ENV !== "production" || env.MEDIA_ENABLED === "true")
+    )
       await env.MEDIA.delete(item.objectKey).catch(() => undefined);
     await env.DB.batch([
       env.DB.prepare(

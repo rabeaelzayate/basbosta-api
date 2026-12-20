@@ -46,7 +46,10 @@ export const attachmentRoutes = new Hono<{
 attachmentRoutes.use("*", requireFirebaseUser);
 
 attachmentRoutes.post("/initiate", async (c) => {
-  if (c.env.APP_ENV === "production" && c.env.MEDIA_ENABLED !== "true")
+  if (
+    !c.env.MEDIA ||
+    (c.env.APP_ENV === "production" && c.env.MEDIA_ENABLED !== "true")
+  )
     return c.json(
       {
         success: false,
@@ -171,6 +174,15 @@ attachmentRoutes.post("/:id/upload", async (c) => {
       },
       404,
     );
+  if (!c.env.MEDIA)
+    return c.json(
+      {
+        success: false,
+        code: "MEDIA_DISABLED",
+        message: "Media storage is not configured",
+      },
+      503,
+    );
   if (!record.expiresAt || Date.parse(record.expiresAt) <= Date.now())
     return c.json(
       {
@@ -231,6 +243,15 @@ attachmentRoutes.post("/:id/complete", async (c) => {
         message: "Active upload reservation not found",
       },
       404,
+    );
+  if (!c.env.MEDIA)
+    return c.json(
+      {
+        success: false,
+        code: "MEDIA_DISABLED",
+        message: "Media storage is not configured",
+      },
+      503,
     );
   const object = await c.env.MEDIA.head(record.objectKey);
   if (!object || object.size !== record.sizeBytes) {
@@ -334,6 +355,15 @@ attachmentRoutes.get("/:id/download", async (c) => {
       },
       404,
     );
+  if (!c.env.MEDIA)
+    return c.json(
+      {
+        success: false,
+        code: "MEDIA_DISABLED",
+        message: "Media storage is not configured",
+      },
+      503,
+    );
   const object = await c.env.MEDIA.get(record.objectKey);
   if (!object)
     return c.json(
@@ -363,6 +393,15 @@ attachmentRoutes.delete("/:id", async (c) => {
         message: "Attachment not found",
       },
       404,
+    );
+  if (!c.env.MEDIA)
+    return c.json(
+      {
+        success: false,
+        code: "MEDIA_DISABLED",
+        message: "Media storage is not configured",
+      },
+      503,
     );
   const references = await c.env.DB.prepare(
     `SELECT EXISTS(SELECT 1 FROM message_attachments WHERE attachment_id = ?) OR
