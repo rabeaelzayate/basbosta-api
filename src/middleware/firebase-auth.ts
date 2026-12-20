@@ -1,5 +1,6 @@
 import { createRemoteJWKSet, jwtVerify } from "jose";
 import { createMiddleware } from "hono/factory";
+import type { Context } from "hono";
 import type { Env, AppVariables } from "../types/env";
 
 const firebaseJwks = createRemoteJWKSet(
@@ -12,6 +13,65 @@ export const requireFirebaseUser = createMiddleware<{
   Bindings: Env;
   Variables: AppVariables;
 }>(async (c, next) => {
+  const identityError = await verifyFirebaseIdentity(c);
+  if (identityError) return identityError;
+
+  const token = c.req.header("X-Basbosta-Session");
+  if (!token) {
+    return c.json(
+      {
+        success: false,
+        code: "SESSION_REQUIRED",
+        message: "An application session is required",
+      },
+      401,
+    );
+  }
+  const tokenHash = await sha256(token);
+  const session = await c.env.DB.prepare(
+    `SELECT sessions.id FROM sessions
+     JOIN users ON users.id = sessions.user_id
+     JOIN devices ON devices.id = sessions.device_id
+     WHERE sessions.token_hash = ? AND sessions.revoked_at IS NULL
+       AND sessions.expires_at > strftime('%Y-%m-%dT%H:%M:%fZ','now')
+       AND users.firebase_uid = ? AND users.is_active = 1 AND devices.revoked_at IS NULL
+     LIMIT 1`,
+  )
+    .bind(tokenHash, c.get("uid"))
+    .first<{ id: string }>();
+  if (!session) {
+    return c.json(
+      {
+        success: false,
+        code: "SESSION_INVALID",
+        message: "Application session is invalid or expired",
+      },
+      401,
+    );
+  }
+  c.set("sessionId", session.id);
+  await c.env.DB.prepare(
+    `UPDATE devices SET last_seen_at = strftime('%Y-%m-%dT%H:%M:%fZ','now')
+     WHERE id = (SELECT device_id FROM sessions WHERE id = ?)
+       AND (last_seen_at IS NULL OR last_seen_at < strftime('%Y-%m-%dT%H:%M:%fZ','now','-5 minutes'))`,
+  )
+    .bind(session.id)
+    .run();
+  await next();
+});
+
+export const requireFirebaseIdentity = createMiddleware<{
+  Bindings: Env;
+  Variables: AppVariables;
+}>(async (c, next) => {
+  const identityError = await verifyFirebaseIdentity(c);
+  if (identityError) return identityError;
+  await next();
+});
+
+async function verifyFirebaseIdentity(
+  c: Context<{ Bindings: Env; Variables: AppVariables }>,
+): Promise<Response | undefined> {
   const projectId = c.env.FIREBASE_PROJECT_ID;
   const authorizedUids = [
     c.env.AUTHORIZED_RABEA_UID,
@@ -94,5 +154,14 @@ export const requireFirebaseUser = createMiddleware<{
       403,
     );
   c.set("uid", uid);
-  await next();
-});
+}
+
+async function sha256(value: string): Promise<string> {
+  const bytes = new TextEncoder().encode(value);
+  const digest = await crypto.subtle.digest("SHA-256", bytes);
+  return [...new Uint8Array(digest)]
+    .map((byte) => byte.toString(16).padStart(2, "0"))
+    .join("");
+}
+
+export { sha256 };

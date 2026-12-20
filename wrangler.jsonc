@@ -10,6 +10,11 @@
     "APP_TIMEZONE": "Africa/Cairo",
     "FIREBASE_PROJECT_ID": "basbosta-d08f3",
     "MAX_STORAGE_BYTES": "8000000000",
+    "MAX_IMAGE_BYTES": "10000000",
+    "MAX_VIDEO_BYTES": "50000000",
+    "MAX_AUDIO_BYTES": "10000000",
+    "MAX_DOCUMENT_BYTES": "20000000",
+    "MEDIA_ENABLED": "false",
   },
   "d1_databases": [
     {

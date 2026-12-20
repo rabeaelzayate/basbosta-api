@@ -1,23 +1,27 @@
 # Security notes
 
-## Implemented
+## Controls in the Worker
 
-- Firebase JWT signature, issuer, audience, algorithm, and required-claim verification with a remote JWKS.
-- Two distinct Firebase UID allowlist entries are required. Requests are rejected while either is missing.
-- Every authenticated API request also requires an active local user row.
-- The partner profile query only follows membership in the pre-provisioned private conversation.
-- Request IDs are returned without logging token values or profile/message contents.
-- The Durable Object rejects WebSocket traffic until authentication is implemented.
-- `.dev.vars` and production secrets are excluded from Git.
+- Firebase bearer tokens are checked with Google's secure-token JWKS, RS256, project issuer/audience, and required claims.
+- Both configured UIDs must be non-empty and distinct. Every user request also requires an active local account row.
+- Protected routes require a separate high-entropy app session. Only its SHA-256 hash is stored. Sessions expire after 30 days and can be revoked by session or device.
+- Conversation queries are scoped through pre-provisioned membership. The application requires the private conversation to have exactly two members.
+- Realtime sockets use short-lived, one-use tickets. The Durable Object checks session/device state on inbound messages and validates conversation membership for signaling.
+- Attachment ownership and linked-message access are checked in the API. Media access is disabled while R2 is unavailable.
+- SQL inputs are parameterized. Request errors return a request ID and log only error names, not message bodies or tokens.
+- `.dev.vars` and production secret files are excluded from source control.
 
-## Known gaps
+## Security work still required
 
-- Authorized UIDs and user rows have not been provisioned.
-- Device-level session revocation and WebSocket revocation are not implemented.
-- Message REST authorization, encrypted payload handling, attachment authorization, and quota enforcement are not complete.
-- R2 activation is pending because the Cloudflare onboarding flow asks to authorize charges beyond the free allowance.
-- No production Worker has been deployed or externally penetration-tested.
+- The two Firebase UIDs and active D1 profiles are not configured, so authenticated API routes are intentionally closed.
+- The five current automated tests are smoke/configuration tests. The migration verifier checks important SQLite constraints, but comprehensive D1 route, concurrency, WebSocket, and adversarial testing remains necessary.
+- E2EE is a client responsibility. Key registration and prekey claiming endpoints do not implement a cryptographic protocol or provide a security audit.
+- Call signaling is basic. No TURN service or media relay is configured, and end-to-end call negotiation needs client/backend integration tests.
+- FCM delivery has not been implemented. Outbox rows may remain pending.
+- The 120-request-per-minute limiter uses isolate memory and is not a distributed abuse control. Use a suitable platform control before public deployment.
+- CORS currently allows no browser origins. Native Android clients are not subject to browser CORS, but a web client needs an explicit origin policy.
+- Provider quotas and application quotas do not establish a guaranteed bill cap. R2 activation was left incomplete because the account flow requested authorization to charge over-free usage.
 
-## Cost controls
+## Cost and deployment safety
 
-Application quotas cannot guarantee provider billing caps. The R2 account activation form explicitly requested permission to bill overages, and it was exited without activating R2. No paid Cloudflare or Firebase plan was selected.
+Cloudflare Workers Free, D1, and Firebase Spark are selected. R2 remains disabled through `MEDIA_ENABLED=false`; TURN is off. No payment method or paid subscription was added. Do not enable a product or approve an overage/payment prompt to complete setup. Production deployment requires a scoped credential, verified remote migrations, provisioned two-user records, and a deployment confirmation.

@@ -1,31 +1,34 @@
 # Deployment status and procedure
 
-## Current status
+## Current state
 
-- Workers Free is active in the Cloudflare account.
-- D1 `basbosta-db` is provisioned in Eastern Europe.
-- Firebase project `basbosta-d08f3` is on the Spark no-cost plan.
-- R2 is not activated and Firebase user UIDs are not configured. The code is pushed to the private GitHub repository and GitHub Actions CI passes.
-- No Worker is deployed.
+- Workers Free is active, and D1 `basbosta-db` is provisioned.
+- Firebase project `basbosta-d08f3` is on Spark.
+- No Worker is deployed. The current local changes have not yet been pushed.
+- R2 remains inactive and media is disabled. Do not authorize over-free billing.
+- Firebase allowlist UIDs and matching D1 users/conversation are not provisioned.
 
-## Local checks
+## Local verification
 
 ```powershell
 pnpm install
-pnpm exec wrangler d1 migrations apply basbosta-db --local
+python scripts/verify-migrations.py
 pnpm lint
 pnpm typecheck
 pnpm test
 pnpm build
 ```
 
-## Remote prerequisites
+`pnpm build` is a Wrangler dry-run build. It does not deploy. Local Wrangler D1 commands require writable Wrangler log/config paths.
 
-1. Configure the two authorized Firebase UIDs and provision exactly two local user profiles and one private conversation.
-2. Apply migrations 0001 through 0003 to remote D1. Wrangler CLI currently has no Cloudflare login. Its OAuth flow requested a broad grant including billing write, so it was cancelled.
-3. Activate R2 only if its payment/overage authorization can be declined while retaining the free tier. The observed activation flow did not allow that.
-4. Set secrets using the least-privilege credential method. Never commit `.dev.vars` or API credentials.
-5. Run all local checks and conduct the security review.
-6. Obtain deployment approval immediately before production deployment.
+## Safe production checklist
 
-No production deployment should run from CI automatically.
+1. Create exactly two authorized Firebase accounts in the Spark project and record the UIDs securely.
+2. Set the two UID variables and provision matching active D1 users, one private conversation, and both memberships. Do not place credentials in source control or chat.
+3. Obtain a least-privilege Cloudflare credential that avoids billing permissions. Current Wrangler OAuth requested billing write, so it was cancelled.
+4. Apply all nine migrations to remote D1 and verify the schema.
+5. Keep `MEDIA_ENABLED=false` unless R2 can be activated without payment or overage authorization. Do not enable TURN on a cost-incurring service.
+6. Configure production secrets and an explicit browser-origin policy if a web client is introduced.
+7. Verify CI, run an integration/security review, and receive explicit confirmation immediately before deploying.
+
+No production deploy should run automatically in CI.

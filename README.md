@@ -1,30 +1,33 @@
 # Basbosta API
 
-Private two-user backend foundation using Cloudflare Workers, Hono, D1, R2, Durable Objects, and Firebase Authentication.
+Private backend for two authorized users, built on Cloudflare Workers, Hono, D1, Durable Objects, and Firebase Authentication. The repository is private. All cloud resources selected so far are on free plans. No paid subscriptions or payment authorization have been enabled.
 
-## Current status
+## Implemented
 
-This is an in-progress backend foundation. Firebase ID-token verification and two-user allowlist checks are implemented. Firebase project `basbosta-d08f3` is on Spark with email/password sign-in enabled. Authorized user UIDs and local user records are still missing, so protected API calls are denied until they are provisioned. The message REST API and its schema are implemented, while real-time messaging, media workflows, and deployment remain incomplete. The Durable Object currently rejects unauthenticated events. The D1 database exists, while no Worker has been deployed.
+- Firebase ID token verification with the project audience, issuer, RS256 signature, and a two-UID allowlist.
+- Opaque 256-bit app sessions stored as SHA-256 hashes, with session/device listing and revocation.
+- Private two-member conversation APIs, message sync and history, idempotent sends, edits, deletes, reactions, pins, delivery/read receipts, and per-user conversation preferences.
+- Relationship dates and milestones, dreams, calendar events/reminders, love notes, memories/albums, encrypted-payload scheduling, notification inbox, attachment metadata, usage reporting, and key bundle/prekey APIs.
+- Durable Object WebSocket sessions authenticated using one-time tickets, origin session checks, typing/heartbeat events, and basic call signaling.
+- Nine ordered D1 migrations. The local SQLite verification script confirms 40 application tables and important integrity constraints.
+- Cron tasks for scheduled message/love-note release, missed-call status, expired upload reservation cleanup, and expired realtime tickets.
 
-## Local setup
+## Important limits
 
-1. Install dependencies with `pnpm install`.
-2. Copy `.dev.vars.example` to `.dev.vars` and supply local development values.
-3. The free-tier D1 database has been provisioned and its ID is present in `wrangler.jsonc`.
-4. Apply local migrations with `pnpm exec wrangler d1 migrations apply basbosta-db --local`.
-5. Run `pnpm dev`.
+The Firebase authorized UIDs and matching local user profiles are empty, so authenticated access remains closed until exactly two accounts are provisioned. No Worker has been deployed. Remote D1 migration status has not been verified from this workspace. R2 stays behind `MEDIA_ENABLED=false` because Cloudflare's observed activation flow requested authorization to bill over-free usage. Upload/download routes return a disabled response until a free-only R2 bucket is available. TURN is disabled. Cloudflare's public STUN service is used for ICE configuration, while actual call signaling remains a basic signaling channel.
 
-## Safety and cost
+Notifications are stored in the app inbox and outbox. Firebase Cloud Messaging delivery is not wired because no service-account credential is configured. E2EE public-key/prekey exchange is supported, while clients must implement and audit the cryptographic protocol. The in-memory request limiter is best-effort per Worker isolate. The usage endpoint reports application estimates, not authoritative provider billing data.
 
-Do not deploy or provision paid resources. Cloudflare's Workers Free allowance currently lists 100,000 requests/day and 10 ms CPU per invocation. D1 free limits list 5 million rows read/day, 100,000 written/day, and 5 GB total. R2 Standard includes 10 GB-month storage and 1 million Class A plus 10 million Class B operations monthly. R2 overages can incur charges. These estimates do not guarantee a $0 bill. Check the linked provider pricing before provisioning.
+## Local development
 
-## Configuration
+1. Install Node.js, pnpm, and Python 3, then run `pnpm install`.
+2. Copy `.dev.vars.example` to `.dev.vars`. Keep authorized UIDs blank until the intended Firebase accounts are known. Never commit secrets.
+3. Run `python scripts/verify-migrations.py` to validate all migrations against local SQLite.
+4. Run `pnpm dev` for the Worker locally. Wrangler's local database can be initialized with `pnpm exec wrangler d1 migrations apply basbosta-db --local` when its log directory is writable.
+5. Run `pnpm lint`, `pnpm typecheck`, `pnpm test`, and `pnpm build`.
 
-The D1 database is provisioned in the signed-in Cloudflare account. R2 remains unactivated because the activation flow requires explicit authorization to charge for usage above free limits. Secrets must be set with Wrangler secret management and must not be committed.
+## Account bootstrap required before use
 
-## Current external setup blockers
+Provision exactly two Firebase email/password accounts, record their Firebase UIDs, set `AUTHORIZED_RABEA_UID` and `AUTHORIZED_BASBOSA_UID`, then insert matching active user rows and one private conversation with both memberships in D1. Never send passwords through chat or commit them. A production deploy also needs approved Cloudflare credentials, remotely applied migrations, and an explicitly free-only storage decision. No billing permissions or payment authorization should be granted.
 
-- The Firebase project is created, but authorized Firebase users and their UIDs still need to be provisioned. The API stays closed until both UIDs and local records are configured.
-- Remote D1 migrations have not been applied. Wrangler CLI authentication was not completed because its OAuth grant requests billing write permission in addition to D1 and Worker permissions.
-- R2 remains inactive because activation explicitly requires authorization to bill usage above free limits.
-- The private GitHub repository `rabeaelzayate/basbosta-api` contains the current `main` branch. GitHub Actions CI passed after the source push.
+See [API reference](API_REFERENCE.md), [Android integration](ANDROID_INTEGRATION.md), [architecture](ARCHITECTURE.md), [security](SECURITY.md), [deployment](DEPLOYMENT.md), and [project progress](PROJECT_PROGRESS.md).

@@ -7,8 +7,16 @@ export interface Env {
   FIREBASE_PROJECT_ID?: string;
   AUTHORIZED_RABEA_UID?: string;
   AUTHORIZED_BASBOSA_UID?: string;
-  SESSION_SECRET?: string;
   MAX_STORAGE_BYTES?: string;
+  MAX_IMAGE_BYTES?: string;
+  MAX_VIDEO_BYTES?: string;
+  MAX_AUDIO_BYTES?: string;
+  MAX_DOCUMENT_BYTES?: string;
+  MEDIA_ENABLED?: string;
 }
 
-export type AppVariables = { requestId: string; uid: string };
+export type AppVariables = {
+  requestId: string;
+  uid: string;
+  sessionId: string;
+};
