@@ -45,6 +45,7 @@ export const requireFirebaseUser = createMiddleware<{
     );
   }
 
+  let uid: string;
   try {
     const { payload } = await jwtVerify(match[1], firebaseJwks, {
       algorithms: ["RS256"],
@@ -66,22 +67,7 @@ export const requireFirebaseUser = createMiddleware<{
         403,
       );
     }
-    const user = await c.env.DB.prepare(
-      "SELECT id FROM users WHERE firebase_uid = ? AND is_active = 1 LIMIT 1",
-    )
-      .bind(payload.sub)
-      .first<{ id: string }>();
-    if (!user)
-      return c.json(
-        {
-          success: false,
-          code: "ACCOUNT_UNAVAILABLE",
-          message: "Application account is unavailable",
-        },
-        403,
-      );
-    c.set("uid", payload.sub);
-    await next();
+    uid = payload.sub;
   } catch {
     return c.json(
       {
@@ -92,4 +78,21 @@ export const requireFirebaseUser = createMiddleware<{
       401,
     );
   }
+
+  const user = await c.env.DB.prepare(
+    "SELECT id FROM users WHERE firebase_uid = ? AND is_active = 1 LIMIT 1",
+  )
+    .bind(uid)
+    .first<{ id: string }>();
+  if (!user)
+    return c.json(
+      {
+        success: false,
+        code: "ACCOUNT_UNAVAILABLE",
+        message: "Application account is unavailable",
+      },
+      403,
+    );
+  c.set("uid", uid);
+  await next();
 });
