@@ -24,7 +24,7 @@
 - Migration verification script applies all migrations to SQLite and checks the two-member/private-conversation constraints.
 - ESLint, TypeScript, Vitest, formatting, Python migration verification, and Wrangler dry-run build pass. Three Worker smoke tests pass.
 - GitHub Actions CI workflow added.
-- Private GitHub repository `rabeaelzayate/basbosta-api` created. The local GitHub CLI token is invalid, so source has not been pushed.
+- Local Git repository initialized on `main` and committed as `5fe2184` (`Build Basbosta backend foundation`). Private GitHub repository `rabeaelzayate/basbosta-api` exists. Push failed because terminal network access cannot resolve GitHub, and the local GitHub CLI token is invalid.
 - Firebase project ID added to the Worker configuration.
 
 ## Not complete
