@@ -1,0 +1,8 @@
+node_modules/
+.pnpm-store/
+.wrangler/
+.config/
+.dev.vars
+dist/
+coverage/
+*.log

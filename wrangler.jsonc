@@ -1,0 +1,28 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "basbosta-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-20",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": false },
+  "vars": {
+    "APP_ENV": "development",
+    "APP_TIMEZONE": "Africa/Cairo",
+    "FIREBASE_PROJECT_ID": "basbosta-d08f3",
+    "MAX_STORAGE_BYTES": "8000000000",
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "basbosta-db",
+      "database_id": "eb63e276-268f-4a29-a704-051a0c2413fb",
+      "migrations_dir": "migrations",
+    },
+  ],
+  "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "basbosta-media" }],
+  "durable_objects": {
+    "bindings": [{ "name": "CHAT_ROOM", "class_name": "ChatRoom" }],
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["ChatRoom"] }],
+  "triggers": { "crons": ["*/15 * * * *"] },
+}
